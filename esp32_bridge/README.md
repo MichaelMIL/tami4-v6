@@ -32,6 +32,11 @@ Settings → PIC firmware can force a version or re-run detection (saved in NVS)
 
 ## Hardware
 
+<img src="../docs/images/board_esp_bridge_closeup.jpg" width="640" alt="ESP32-S3 Super Mini glued next to the PIC">
+
+Photos of the assembled board with every part labelled, and the J7 (RJ45) pin map the bridge taps:
+[`../docs/esp32-bridge.md`](../docs/esp32-bridge.md), [`../docs/hardware.md`](../docs/hardware.md).
+
 Default board: **ESP32-S3 Super Mini**, env `esp32s3`. Its silkscreen **RX = GPIO44**, **TX = GPIO43** (UART0 pins), onboard WS2812 RGB LED on GPIO48. Wire **board RX (44) <- PIC TX2 (RG1)** and **board TX (43) -> PIC RX2 (RG2)** through a level shifter. The env moves the USB-CDC console (`ARDUINO_USB_CDC_ON_BOOT=1`) so the debug log does not collide with the PIC TX line on GPIO43, and pins 4 MB flash. A WEMOS LOLIN S2 Mini (env `s2mini`, RX=18 TX=17 LED=15) and a classic ESP32 DevKit (env `esp32dev`, RX=16 TX=17 LED=2) also build.
 
 > At each ESP reset the ROM prints its boot log on GPIO43 (U0TXD) at 115200, so the PIC briefly sees that burst on RX2 and answers `ERROR`; it is harmless. A different S3 board (e.g. DevKitC-1) uses other pins — set `PIC_RX_PIN`/`PIC_TX_PIN` to match.
