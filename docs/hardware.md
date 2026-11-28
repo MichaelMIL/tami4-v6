@@ -67,7 +67,7 @@ The sticker `106142_19 / 3.47` on the board is the factory firmware version.
 * **LS1**: piezo buzzer. The firmware drives it from RB3.
 * **JP1 / JP2**: two 2-pin jumpers, both fitted on this unit. The firmware reads a factory jumper at power-up
   (RB5 held low) and then forces the production configuration; which of the two jumpers that is has not been traced.
-* **U1** with C2 (100 µF 16 V) and C4 (10 µF 16 V): the logic supply.
+* **U1** with C2 (100 µF 16 V) and C4 (10 µF 16 V): the 5 V logic supply. It also powers the ESP32 bridge.
 
 ## PIC pinout, as traced
 
@@ -100,7 +100,7 @@ The original bench note, with the PIC pin numbers written on the pins, is
 
 | J7 pin | PIC pin | Signal | Used for |
 |---|---|---|---|
-| 1 | VDD | VDD | Logic supply |
+| 1 | VDD | VDD | 5 V logic supply |
 | 2 | 9 | MCLR / VPP / RG5 | ICSP programming voltage |
 | 3 | 6 | RG1 / TX2 | Service console, PIC transmit |
 | 4 | 53 | RB5 / PGM | Low-voltage ICSP enable (not usable: LVP is off) |

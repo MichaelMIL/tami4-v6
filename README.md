@@ -72,5 +72,5 @@ explained in [docs/esp32-bridge.md](docs/esp32-bridge.md).*
 ## Safety
 
 The service console can write EEPROM and actuate heaters, valves and pumps. Prefer reversible read/write/verify/restore
-tests, keep the baselines in `PIC18F8621_decompiled/write_tests/`, and check the PIC's supply voltage and mains isolation
+tests, keep the baselines in `PIC18F8621_decompiled/write_tests/`, and check mains isolation (the board is a 5 V system and powers the ESP from its 5 V rail)
 before wiring an ESP to the board. `esp32_bridge/secrets.ini`, `.pio/` and `.vscode/` are gitignored. Keep it that way.
