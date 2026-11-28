@@ -47,12 +47,13 @@ Default board: **ESP32-S3 Super Mini**, env `esp32s3`. Its silkscreen **RX = GPI
 |---|---|---|
 | RG1 / TX2 | HV1 ↔ LV1 | GPIO 18 (RX) |
 | RG2 / RX2 | HV2 ↔ LV2 | GPIO 17 (TX) |
-| PIC VDD (5 V) | HV | 5V pin (powers the ESP) |
+| PIC VDD (5 V) | HV | — |
+| 5 V from the Tami4 PSU | — | 5V pin (powers the ESP) |
 | — | LV | 3V3 |
 | GND | GND | GND |
 
-**The board runs at 5 V, and on the installed unit the ESP32 is powered from that 5 V rail** (ESP 5V pin; its
-on-board regulator makes 3.3 V).
+**The board runs at 5 V, and on the installed unit the ESP32 is powered with 5 V from the Tami4's own PSU** (ESP 5V
+pin; its on-board regulator makes 3.3 V).
 * The PIC18F8621 (non-LF) normally runs at 5 V, and **ESP32 pins are not 5 V tolerant.**
 * The PIC's RX2 is a Schmitt-trigger input that needs about 0.8 × VDD (≈ 4 V at 5 V). A bare 3.3 V TX may not be read reliably.
 * Use a BSS138 bidirectional level-shifter module (HV = PIC VDD, LV = 3.3 V).
