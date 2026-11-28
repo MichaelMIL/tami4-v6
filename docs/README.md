@@ -10,7 +10,7 @@ to the UART shell, and the ESP32 Wi-Fi bridge.
 | [esp32-bridge.md](esp32-bridge.md) | The ESP32-S3 bridge: architecture, the assembled board photo with every part labelled, wiring |
 | [Tami4_firmware_RE.pptx](Tami4_firmware_RE.pptx) | The presentation (24 slides, editable). [PDF export](Tami4_firmware_RE.pdf) |
 
-`images/` holds the photos and annotated pictures, `slides/` holds a JPEG of every slide.
+`images/` holds the labelled photos (the untouched originals and the hand-annotated sketches are in `images/raw/`), `slides/` holds a JPEG of every slide.
 
 ## The presentation at a glance
 

@@ -1,13 +1,14 @@
 # Hardware tour
 
 The controller of a Strauss Tami4 "T6" hot/cold water bar. Everything here was found by opening the unit,
-photographing the board and following traces from the MCU pins.
+photographing the board and following traces from the MCU pins. The photos are labelled; the untouched originals
+are in [`images/raw/`](images/raw/).
 
 ## Front panel
 
-<img src="images/front_panel.jpg" width="380" alt="Front panel with keys and LCD">
+<img src="images/front_panel.jpg" width="640" alt="Front panel with keys and LCD">
 
-* Dispense keys **HOT**, **MIX**, **COLD** and **CUP**, an extra-hot key, and two small menu keys under the display:
+* Dispense keys **HOT**, **MIX**, **COLD** and **CUP**, an extra-hot key, and two small menu keys beside the display:
   7 keys in total, scanned by the firmware as a matrix.
 * 128 x 64 graphic LCD (ST7565 type) with backlight.
 * The large cut-out is the dispensing window. The controller PCB is mounted directly behind this panel.
@@ -72,12 +73,12 @@ The sticker `106142_19 / 3.47` on the board is the factory firmware version.
 
 <img src="images/pic_pinout_annotated.jpg" width="760" alt="PIC18F8621 pinout with annotations">
 
-How to read the annotations:
+How to read it (the original hand-annotated sketch is [`images/raw/pic_pinout_handwritten.jpg`](images/raw/pic_pinout_handwritten.jpg)):
 
 * **Blue** pins have a trace leaving them (in use).
 * **Red +** / **black -** are VDD / VSS.
 * **Green** is MCLR/VPP (pin 9).
-* **Yellow** pins are the interesting ones; the red note next to each is the J7 (RJ45) pin it reaches.
+* **Yellow** pins are the interesting ones; the label next to each is the J7 (RJ45) pin it reaches.
 
 | Function | PIC pins | Goes to |
 |---|---|---|
@@ -91,9 +92,11 @@ The firmware's own view of the pins (valves, heater, compressor, sensors, LCD) i
 
 ## J7 (RJ45): programming port and service UART in one socket
 
-<img src="images/rj45_j7_annotated.png" width="330" alt="J7 solder pins with PIC pin numbers">
+<img src="images/rj45_j7_pinout.jpg" width="700" alt="J7 solder pins with their signals">
 
-The red numbers written on the solder pins are **PIC pin numbers**. J7 pin 1 is on the left in this photo.
+Pin 8 is next to the silkscreen "8", pin 1 next to the "J7" marking. Blue = service UART, amber = ICSP.
+The original bench note, with the PIC pin numbers written on the pins, is
+[`images/raw/rj45_j7_handwritten.png`](images/raw/rj45_j7_handwritten.png).
 
 | J7 pin | PIC pin | Signal | Used for |
 |---|---|---|---|

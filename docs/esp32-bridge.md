@@ -29,9 +29,9 @@ flowchart LR
 | 10 | LS1 beeper, with the QC sticker below it |
 | 11 | U1 regulator and bulk capacitors. A thin bridge wire runs to this corner |
 | 12 | Factory label `106142_19 / 3.47` |
-| 13 | Glued wire run and tap at the J7 solder pins, where VDD, TX2, RX2 and GND are all available side by side |
+| 13 | Bridge wires (dashed line): glued wire run and tap at the J7 solder pins, where VDD, TX2, RX2 and GND are all available side by side |
 
-The picture without the markers: [`images/board_esp_bridge.jpg`](images/board_esp_bridge.jpg).
+The picture without the markers: [`images/raw/board_esp_bridge.jpg`](images/raw/board_esp_bridge.jpg).
 
 ## Wiring up close
 

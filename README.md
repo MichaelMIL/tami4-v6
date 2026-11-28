@@ -21,7 +21,7 @@ explained in [docs/esp32-bridge.md](docs/esp32-bridge.md).*
 1. **Opened the unit** and photographed the board. Traced the PIC pins and found that the RJ45 (J7) carries both
    the ICSP programming signals and the EUSART2 service console.
 
-   <img src="docs/images/rj45_j7_annotated.png" width="220" alt="J7 pins labelled with PIC pin numbers">
+   <img src="docs/images/rj45_j7_pinout.jpg" width="300" alt="J7 pins labelled with their signals">
    <img src="docs/images/mcu_pic18f8621.jpg" width="220" alt="PIC18F8621">
    <img src="docs/images/electric_scheme.jpg" width="320" alt="Electric scheme">
 
