@@ -1,0 +1,307 @@
+# kind	address	name	comment   (ported by rebuild/port_names.py)
+var	0x000	math_sign	C18 math scratch: result sign [6/10 votes]
+var	0x001	math_flags	C18 math flags (bit4 overflow)
+var	0x002	math_tmp2	C18 math scratch
+var	0x003	math_tmp3	C18 math scratch
+var	0x004	math_rem_lo	C18 math: remainder (low byte)
+var	0x005	math_rem_hi	C18 math: remainder (high byte)
+var	0x006	math_res0	C18 math: product/result byte 0 [16/17 votes]
+var	0x007	math_res1	C18 math: product/result byte 1 [18/19 votes]
+var	0x008	math_aarg_lo	C18 math: argument A / quotient (low byte) [65/66 votes]
+var	0x009	math_aarg_hi	C18 math: argument A / quotient (high byte) [75/76 votes]
+var	0x00b	math_aarg_b3	C18 math: argument A byte 3
+var	0x00c	math_barg_b0	C18 math: argument B low extension
+var	0x00d	math_barg_lo	C18 math: argument B / divisor (low byte)
+var	0x00e	math_barg_hi	C18 math: argument B / divisor (high byte)
+var	0x012	math_tmp12	C18 math scratch
+var	0x013	math_tmp13	C18 math scratch
+var	0x014	c18_tmp0	C18 .tmpdata compiler temporary (shared, saved by ISR) [198/200 votes]
+var	0x015	c18_tmp1	C18 .tmpdata compiler temporary
+var	0x016	c18_tmp2	C18 .tmpdata compiler temporary [42/43 votes]
+#var	0x016	portion_target_temp	collides with c18_tmp2; from 0x02b
+var	0x017	c18_tmp3	C18 .tmpdata compiler temporary [40/41 votes]
+var	0x018	c18_tmp4	C18 .tmpdata compiler temporary [17/19 votes]
+var	0x019	c18_tmp5	C18 .tmpdata compiler temporary [15/17 votes]
+var	0x01a	c18_tmp6	C18 .tmpdata compiler temporary
+var	0x01b	c18_tmp7	C18 .tmpdata compiler temporary
+var	0x01c	c18_tmp8	C18 .tmpdata compiler temporary
+var	0x01d	c18_tmp9	C18 .tmpdata compiler temporary
+var	0x01e	c18_tmp10	C18 .tmpdata compiler temporary
+var	0x01f	c18_tmp11	C18 .tmpdata compiler temporary
+var	0x020	c18_tmp12	C18 .tmpdata compiler temporary
+var	0x021	c18_tmp13	C18 .tmpdata compiler temporary
+var	0x060	os_tmp_tcb_ptr	Salvo scratch TCB pointer (2 bytes)
+var	0x061	os_tmp_tcb_ptr_hi	High byte of os_tmp_tcb_ptr
+var	0x098	OScTcbP	Salvo: pointer to currently running task's TCB (2 bytes)
+var	0x099	OScTcbP_hi	High byte of OScTcbP
+var	0x0aa	OSeligQTail	Salvo eligible queue tail pointer (2 bytes)
+var	0x0ab	OSeligQTail_hi	High byte of OSeligQTail
+var	0x0ac	OSeligQP	Salvo eligible queue head pointer (2 bytes)
+var	0x0ad	OSeligQP_hi	High byte of OSeligQP
+var	0x0ae	OSdelayQP	Salvo delay queue head pointer (2 bytes)
+var	0x0af	OSdelayQP_hi	High byte of OSdelayQP
+var	0x0b0	OStimerTicks	Salvo free-running timer tick count
+var	0x0b1	OSlostTicks	Salvo: timer ticks not yet processed by OSSched
+var	0x0b3	ui_screen	Current screen id (0 home, 0x14/0x1F menus, 0x1E service, ...) [84/85 votes]
+var	0x0b4	ui_return_screen	Screen to return to [13/14 votes]
+var	0x0b5	ui_substate	Screen sub-state (inferred)
+var	0x0b6	ui_wake_pending	Key pressed while asleep; wake on release (inferred)
+var	0x0b7	ui_screen_timeout	Seconds before returning to home screen (60)
+var	0x0b8	ui_backlight_timeout	Seconds of backlight after a key press (120)
+var	0x0b9	ui_heater_indicator	Heater status indicator state (set by heater on/off)
+var	0x0ba	ui_compressor_indicator	Compressor status indicator state (set by compressor on/off)
+var	0x0bb	ui_service_hold_counter	Counts UI cycles while keys 0x20+0x40 are held; at 0 opens SERVICE menu
+var	0x0bc	ui_header_text	Text id for header line
+var	0x0bd	ui_message_timer	Message display timer (inferred)
+var	0x0c3	keys_changed	Keys changed since last scan (debounce counter)
+var	0x0c4	ui_disp_hot_top	Displayed hot top temperature (smoothed) [3/4 votes]
+var	0x0c5	ui_disp_hot_bottom	Displayed hot bottom temperature (smoothed) [4/5 votes]
+#var	0x0c5	ui_layout_4	collides with ui_disp_hot_bottom; from 0x146
+var	0x0c6	ui_disp_cold_a	Displayed cold temperature A (smoothed)
+var	0x0c7	ui_disp_cold_b	Displayed cold temperature B (smoothed)
+var	0x0c8	ui_temp_scratch	Temperature scratch for display smoothing
+var	0x0ca	ui_countdown_100ms	UI countdown (100 ms units)
+var	0x0cb	ui_alarm_index	Alarm/message index on screen (inferred)
+var	0x0cc	ui_blink_phase	Screen blink phase (bit0) [2/8 votes]
+var	0x0cd	ui_clock_block_tmp	Temporary clock-blocked flag
+var	0x0ce	key_cold_hold_lo	Cold key hold timer (10 ms units, low byte)
+var	0x0cf	key_cold_hold_hi	Cold key hold timer (high byte)
+var	0x0d0	key_hot_hold_lo	Hot key hold timer (10 ms units, low byte)
+var	0x0d1	key_hot_hold_hi	Hot key hold timer (high byte)
+var	0x0d4	ui_clock_suppressed	Do not draw clock on idle screen
+var	0x0f8	clock_edit_day	Clock edit buffer: day
+var	0x0f9	clock_edit_hour	Clock edit buffer: hour
+var	0x0fa	clock_edit_minute	Clock edit buffer: minute
+var	0x0fb	clock_edit_ampm	Clock edit buffer: 0 AM, 1 PM, 2 24-hour
+var	0x168	stat_FM	Counter 6 FM: minute counter kept by UV module (when not in UV service override)
+var	0x16c	stat_UVS	Counter 7 UVS: UV lamp lit time, seconds
+var	0x170	stat_UI	Counter 8 UI: completed UV lamp cycles
+var	0x178	stat_CG	Counter 10 CG: cooling pull-down time, seconds (last measurement)
+var	0x184	stat_GUV	Counter 13 GUV: days since UV lamp change
+var	0x188	stat_GFI	Counter 14 GFI: days since filter change
+var	0x18c	stat_FWU	Counter 15 FWU: inlet open seconds since filter change (filter usage)
+var	0x190	stat_CMM	Byte stat CMM: longest compressor run (minutes)
+var	0x191	stat_CGT	Byte stat CGT: temperature drop of last pull-down
+var	0x192	tmr0_reload_lo	Timer0 reload value low byte (0xD900 => 10 ms at 4 MHz)
+var	0x193	tmr0_reload_hi	Timer0 reload value high byte
+var	0x194	tmr0_next_lo	Timer0 computed reload low byte (reload + elapsed)
+var	0x195	tmr0_next_hi	Timer0 computed reload high byte
+var	0x19a	os_tick_suppress	Non-zero: suppress os_tick (ticks counted in tick_hold_counter instead)
+var	0x19b	tick_hold_counter	Ticks counted (mod 100) while os_tick is suppressed
+var	0x19c	adc_current_channel	ADC channel currently selected (0x0F = none)
+var	0x19d	adc_raw_lo	Raw ADC result / scratch (low byte) [2/4 votes]
+var	0x19e	adc_raw_hi	Raw ADC result / scratch (high byte)
+var	0x19f	ntc_table_ptr_lo	NTC conversion table pointer (low byte)
+var	0x1a0	ntc_table_ptr_hi	NTC conversion table pointer (high byte)
+var	0x1a1	temp_new_reading	Latest converted temperature before filtering
+var	0x1a2	temp_channel	ADC channel of the reading being filtered
+var	0x1b3	menu_mode	Menu mode (0 none, 1/3/4 = menu variants)
+var	0x1b4	menu_table_ptr_lo	Pointer into menu definition table (ROM 0xE49E, low byte)
+var	0x1b5	menu_table_ptr_hi	Pointer into menu definition table (high byte)
+var	0x1b6	menu_item	Selected menu item index
+var	0x1b8	menu_edit_mode	Non-zero while editing a value [41/42 votes]
+var	0x1b9	menu_flag	Menu flag returned by helper 0x033c
+var	0x1ba	menu_timer_lo	Menu timer countdown (low byte)
+var	0x1bb	menu_timer_hi	Menu timer countdown (high byte)
+var	0x1bc	menu_timer_reload_lo	Menu timer reload / divisor (low byte)
+var	0x1bd	menu_timer_reload_hi	Menu timer reload / divisor (high byte)
+var	0x1bf	menu_timer_enabled	Menu timer running
+var	0x1c1	menu_text_a_lo	Text pointer for message widget line A (low byte)
+var	0x1c2	menu_text_a_hi	Text pointer line A (high byte)
+var	0x1c3	menu_text_b_lo	Text pointer for message widget line B (low byte)
+var	0x1c4	menu_text_b_hi	Text pointer line B (high byte)
+var	0x1c5	menu_cb_enter	Menu callback pointer: enter/initialise (2 bytes) [21/39 votes]
+var	0x1c6	menu_cb_enter_hi	High byte of menu_cb_enter
+var	0x1c7	menu_cb_back	Menu callback pointer: back key 0x40 (2 bytes)
+var	0x1c8	menu_cb_back_hi	High byte of menu_cb_back
+var	0x1c9	menu_cb_up	Menu callback pointer: up key 0x01 (2 bytes)
+var	0x1ca	menu_cb_up_hi	High byte of menu_cb_up
+var	0x1cb	menu_cb_down	Menu callback pointer: down key 0x10 (2 bytes)
+var	0x1cc	menu_cb_down_hi	High byte of menu_cb_down
+var	0x1cd	menu_cb_key	Menu callback pointer: other keys (2 bytes)
+var	0x1ce	menu_cb_key_hi	High byte of menu_cb_key
+var	0x1cf	menu_cb_timeout	Menu callback pointer: menu timer expired (2 bytes)
+var	0x1d0	menu_cb_timeout_hi	High byte of menu_cb_timeout
+var	0x1d1	menu_cb_aux	Menu callback pointer: auxiliary (2 bytes)
+var	0x1d2	menu_cb_aux_hi	High byte of menu_cb_aux
+var	0x1d3	dispense_active	bit0 cold dispensing, bit1 hot dispensing
+var	0x1d4	dispense_request	bit0 cold start, bit1 hot start, bit2 cold stop, bit3 hot stop, bit4 both
+var	0x1d5	hot_dispense_timer	Hot dispense time limit countdown (THOTWATERDISPMIN, 100 ms units) [3/4 votes]
+var	0x1d6	hot_dispense_allowed	1 = hot tank warm enough to dispense
+var	0x1d7	dispense_task_state	Dispense task state (1 idle, 4 waiting for UV, ...)
+var	0x1d8	dispense_uv_wait_lo	Wait for UV cycle before cold dispense (low byte, 1000 ticks)
+var	0x1d9	dispense_uv_wait_hi	Wait for UV cycle (high byte)
+var	0x1da	portion_mode	0 none, 1 cold phase, 2 second cold phase, 3 hot phase
+var	0x1db	portion_cold_lo	Portion cold phase time (100 ms units, low byte)
+var	0x1dc	portion_cold_hi	Portion cold phase time (high byte)
+var	0x1dd	portion_cold2_lo	Portion second cold phase time (low byte)
+var	0x1de	portion_cold2_hi	Portion second cold phase time (high byte)
+var	0x1df	portion_hot_lo	Portion hot phase time (low byte)
+var	0x1e0	portion_hot_hi	Portion hot phase time (high byte)
+var	0x1e5	local4	Overlaid local variable (shared by many functions) [1/2 votes]
+var	0x1e6	portion_flow_lo	Flow factor (low byte)
+var	0x1e7	portion_flow_hi	Flow factor (high byte)
+var	0x1ed	portion_tmp0	Portion calculation scratch
+var	0x1ee	portion_tmp0_hi	Portion calculation scratch
+var	0x1ef	portion_tmp1	Portion calculation scratch
+var	0x1f0	portion_tmp1_hi	Portion calculation scratch
+var	0x1f1	menu_value_lo	Value being edited in menu (low byte)
+var	0x1f2	menu_value_hi	Value being edited in menu (high byte) [27/28 votes]
+var	0x1f3	menu_value_min_lo	Edit minimum (low byte, inferred)
+var	0x1f4	menu_value_min_hi	Edit minimum (high byte, inferred)
+var	0x1f5	menu_value_max_lo	Edit maximum (low byte, inferred)
+var	0x1f6	menu_value_max_hi	Edit maximum (high byte, inferred) [10/12 votes]
+var	0x1f7	menu_value_step_lo	Edit step (low byte, inferred)
+var	0x1f8	menu_value_step_hi	Edit step (high byte, inferred)
+var	0x1fa	menu_tmp_a	Menu scratch
+var	0x1fb	menu_tmp_a_hi	Menu scratch (high byte)
+var	0x1fc	menu_page	Menu page (inferred)
+var	0x1fd	menu_day_edit	Day-of-week being edited
+var	0x1fe	menu_day_edit_hi	Day edit (high byte, always 0)
+var	0x200	uv_flags	bit0 UV cycle active, bit3 forced by abnormal cold temperature
+var	0x201	uv_period_counter	UV period countdown (units of 10 minutes)
+var	0x202	uv_period_subcounter	Minutes within current 10-minute UV period unit
+var	0x203	uv_filament_timer	Filament warm-up countdown (TMINFILAMENTS_T6, seconds)
+var	0x204	uv_on_timer	UV lamp on-time countdown (seconds)
+var	0x205	uv_verify_delay	Lamp verify delay (100 ms units)
+var	0x207	uv_on_time	UV on-time loaded for this cycle [1/2 votes]
+var	0x208	uv_verify_off_timer	Countdown before lamp-off verification (TUVVERIFYOFF) [5/6 votes]
+var	0x209	uv_verify_retries	Lamp verification retries left (3) [2/3 votes]
+var	0x20a	uv_long_verify_timer	Long verification countdown (TUVLONGVERIFY, minutes) [3/4 votes]
+var	0x20b	uv_verify_period_timer	Verification retry spacing (TUVVERIFYOFFPERIOD) [2/3 votes]
+var	0x218	ui_layout_0	Screen layout constant (x/y position)
+var	0x21c	ui_layout_1	Screen layout constant
+var	0x21f	ui_layout_7	Screen layout constant (status icon position)
+#var	0x21f	ui_layout_5	collides with ui_layout_7; from 0x147
+var	0x220	ui_layout_6	Screen layout constant
+var	0x221	ui_layout_9	Screen layout constant
+var	0x222	progress_bar_x	Progress bar x position
+var	0x223	progress_bar_width	Progress bar width
+var	0x224	progress_bar_y	Progress bar y position
+var	0x225	progress_bar_value	Progress bar fill
+var	0x227	anim_flag	Animation flag (bitmap module 0xB6A6)
+var	0x228	anim_frame	Animation frame / start column
+var	0x229	anim_end	Animation end column
+var	0x22b	anim_pos	Animation position (bitmap module)
+var	0x22c	anim_index	Animation glyph index
+var	0x22d	local0	Overlaid local variable (shared by many functions)
+var	0x234	cold_temp_a	Cold tank temperature from AN4/AN5 [9/11 votes]
+var	0x235	cold_temp_b	Cold tank temperature from AN5
+var	0x236	cooling_flags	bit0 pull-down measuring, bit1 idle period elapsed
+var	0x237	pulldown_time_lo	Pull-down duration seconds (low byte)
+var	0x238	pulldown_time_hi	Pull-down duration seconds (high byte)
+var	0x239	cooling_fault	Cooling fault: 0x8D sensor open, 0x8F sensor short
+var	0x23a	pulldown_start_temp	Temperature at start of pull-down
+var	0x23b	pulldown_end_temp	Temperature at end of pull-down
+var	0x23c	cooling_idle_minutes	Minutes of no cold dispensing before pull-down measurement (120)
+var	0x24d	compressor_output_enable	Compressor output allowed (cleared on fault)
+var	0x24f	heater_output_enable	Heater output allowed (cleared on fault)
+var	0x25b	cinit_tmp	_do_cinit scratch (0x1B0..0x1B9)
+var	0x265	fan_runon_lo	Fan run-on countdown seconds after compressor stop (0xFFFF = idle)
+var	0x266	fan_runon_hi	Fan run-on countdown (high byte)
+var	0x267	fan_heater_runon_lo	Fan run-on countdown after heater start (0xFFFF = idle)
+var	0x268	fan_heater_runon_hi	Fan heater run-on countdown (high byte)
+var	0x269	device_sensor_fault	AN6 device sensor fault (0x8D open, 0x8F short)
+var	0x26a	dryer_sensor_fault	AN7 dryer sensor fault (0x8D open, 0x8F short)
+var	0x26b	presence_flags	bit0 filter removed (RC3), bit1 UV lamp removed (RJ0)
+var	0x26f	hot_temp_top	Hot tank top temperature (deg C; FF open, FE short)
+var	0x272	heating_startup_timer	Startup timer (TEMPHOTCHNGTIME, 10 s units)
+var	0x273	extra_hot_timer	Extra-hot mode timeout (TEMPHOTCHNGTIME, 10 s units)
+var	0x274	heating_fault	Heating fault: 0x8A overtemp/diff, 0x8D sensor open, 0x8E, 0x8F sensor short
+var	0x278	heater_fault	Heater fault latch (0x84 = exceeded maximum on-time)
+var	0x279	heater_power_level	Heater power level (0 = off)
+var	0x27a	heater_zc_cycle_len	ZCCYCLELENGTH: ticks per burst pattern bit
+var	0x27b	heater_zc_counter	Countdown to next burst pattern bit
+var	0x27c	heater_maxon_timer	Heater maximum on-time countdown (minutes)
+var	0x27d	heater_holdoff	Heater hold-off seconds (after compressor start)
+var	0x27e	heater_powerup_delay	Heater power-up delay seconds
+var	0x27f	heater_pattern_lo	Current burst-fire pattern (low byte, rotated each bit)
+var	0x280	heater_pattern_hi	Current burst-fire pattern (high byte)
+var	0x281	compressor_fault	Compressor fault latch (0x84 = exceeded maximum run time)
+var	0x282	compressor_offdelay_lo	Restart delay countdown (10 s units, low byte)
+var	0x283	compressor_offdelay_hi	Restart delay countdown (high byte)
+var	0x284	compressor_maxon_lo	Maximum run time countdown (minutes, low byte)
+var	0x285	compressor_maxon_hi	Maximum run time countdown (high byte)
+var	0x288	compressor_run_minutes	Minutes run in current cycle
+#var	0x288	compressor_start_flag	collides with compressor_run_minutes; from 0xee6
+var	0x289	clock_day	Day of week (0..6)
+var	0x28a	clock_hour	Hour (0..23) [10/13 votes]
+var	0x28b	clock_minute	Minute (0..59)
+var	0x28c	clock_pm	0 = AM, 1 = PM [4/7 votes]
+var	0x28d	clock_colon_blink	Colon blink phase
+var	0x28e	clock_display_on	Clock currently shown [3/4 votes]
+var	0x28f	clock_display_blocked	Clock display suppressed by another screen
+var	0x290	lcd_text_width	Text width accumulator for layout
+var	0x291	lcd_text_flag	Text layout flag
+var	0x292	lcd_text_maxwidth	Maximum text width seen
+var	0x293	text_x_adjust	Text x adjustment
+var	0x294	text_width_saved	Saved text width
+var	0x295	lcd_delay_counter	lcd_delay loop counter
+var	0x297	lcd_page_counter	Page loop counter for screen clear
+var	0x299	ui_menu_active	Non-zero while a menu/setting is open
+var	0x29a	keys_current	Debounced key state (bit mask)
+var	0x29d	heating_flags	bit0 extra-hot, bit1 boil timing, bit3 initial, bit4 woke from sleep
+var	0x2a4	popup_index	Popup/icon index (module 0xE23A, inferred)
+var	0x2a5	popup_arg	Popup argument
+var	0x2a6	popup_flag	Popup flag
+var	0x2a7	uv_alarm_code	UV alarm: 0x82 UV lamp removed, 0x8B UV lamp not lit, 0x90 UV lamp fault / cold abnormal
+var	0x2a8	uv_status	bit0 UV off/disabled, bit1 UV lamp failed
+var	0x2a9	inlet_valve_fault	Inlet valve fault latch (0x84 = open too long)
+var	0x2aa	inlet_valve_timeout	Inlet valve safety timeout countdown (units of 10 s)
+var	0x2ab	hot_valve_fault	Hot valve fault latch (0x84 = open too long)
+var	0x2ac	hot_valve_timeout	Hot valve safety timeout countdown (units of 10 s)
+var	0x2ad	cold_valve_fault	Cold valve fault latch (0x84 = open too long)
+var	0x2ae	cold_valve_timeout	Cold valve safety timeout countdown (units of 10 s)
+var	0x2b0	unused_0ff	Cleared at startup only (no other reference found)
+var	0x2b3	uv_service_override	UV service override flag (0x80 = override active)
+var	0x2b6	fault_code	Current fault / status code (0x82, 0x84, 0x85, 0x87 seen; 0 = OK)
+var	0x2b7	unused_202	Cleared at startup only (no other reference found)
+var	0x2bc	popup_icon	Popup icon id (init 0xBD)
+var	0x2bd	inlet_valve_open_flag	Inlet valve open state
+var	0x2be	hot_valve_open_flag	Hot valve open state
+var	0x2c0	cold_valve_open_flag	Cold valve open state
+var	0x2c1	cooling_demand	Cooling requested but compressor delayed
+var	0xd00	c18_software_stack	C18 software stack (FSR1 stack pointer / FSR2 frame pointer start at 0xD00)
+var	0xe00	text_flags	Text style: bits1-2 align (2 left, 4 right, 6 centre), 5-6 fill, 7 inverse
+var	0xe02	text_fill_width	Fill width
+var	0xe03	text_row	Text row (LCD page)
+var	0xe04	text_x	Text start x
+var	0xe05	text_width	Rendered text width
+var	0xe06	text_width2	Second width measurement
+var	0xe07	text_x_end	Text end x
+var	0xe08	text_column	Column counter
+var	0xe09	text_char	Current character
+var	0xe0a	printf_fmt_lo	printf format pointer (low byte)
+var	0xe0b	printf_fmt_hi	printf format pointer (high byte)
+var	0xe0c	printf_out_lo	printf output pointer (low byte)
+var	0xe0d	printf_out_hi	printf output pointer (high byte)
+var	0xe0e	printf_args_lo	printf argument pointer (low byte)
+var	0xe0f	printf_args_hi	printf argument pointer (high byte)
+var	0xe10	printf_tmp_lo	printf scratch
+var	0xe11	printf_tmp_hi	printf scratch
+var	0xe12	text_render_flag	Text render flag
+var	0xeda	cfg_systemconfig	EEPROM param SYSTEMCONFIG (option bits)
+var	0xedb	cfg_systemconfig2	EEPROM param SYSTEMCONFIG2 (option bits)
+var	0xedc	cfg_systemconfig3	EEPROM param SYSTEMCONFIG3 (option bits)
+var	0xedd	cfg_systemconfig4	EEPROM param SYSTEMCONFIG4 (option bits)
+var	0xede	cfg_systemconfig5	EEPROM param SYSTEMCONFIG5 (option bits)
+var	0xedf	cfg_systemconfig6	EEPROM param SYSTEMCONFIG6 (option bits)
+var	0xee1	tick_div_100ms	task_tick_10ms: counts 10 ms ticks to 100 ms
+var	0xee2	tick_div_1s	task_tick_10ms: counts 10 ms ticks to 1 s (signals sem_tick_1s)
+var	0xee3	sec_div_10s	task_second: counts seconds to 10 s [1/3 votes]
+var	0xeea	sec_div_60s	task_second: counts seconds to 1 minute [1/4 votes]
+var	0xeeb	cfg_sleep_delay	EEPROM param TSLEEPDELAY_T3_26
+var	0xeec	sleep_countdown	Minutes until automatic sleep (0xFF = disabled)
+var	0xeed	standby_countdown	Countdown used for automatic standby (0xFF = disabled)
+var	0xeee	sleep_check_period	Sleep timer check period (10 normal, 60 in sleep)
+var	0xeef	factory_jumper	1 = RB5 jumper fitted at power-up (forces factory configuration) [2/3 votes]
+var	0xef0	system_mode	0 normal, 1 sleep, 2 standby
+var	0xef3	main_init_flag	Cleared at start of main
+rom	0x002a	c18_init_table	C18 RAM-initialisation table: count + 9 x {src, dst, size}
+rom	0x6d00	font_main	LCD font / icon bitmaps
+rom	0x950a	font_big_digits	Large digit bitmaps (51 bytes each)
+rom	0xe2c8	menu_main	Menu record: MAIN MENU (records are 0x26 bytes)
+rom	0xe476	menu_service	Menu record: SERVICE (hidden)
+rom	0xed6e	ntc_table_cold	NTC conversion table, cold sensors
+rom	0xee22	ntc_table_hot	NTC conversion table, hot sensors
+rom	0xfea8	heater_burst_patterns	Heater power-level bit patterns (10 x 16 bits)

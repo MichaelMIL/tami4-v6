@@ -1,0 +1,3 @@
+# function names ported through structured tables (names_tables.py)
+func	0x0c44	menu_install_boiling_temp	Menu/screen handler (callback analysis) [via menu_records[6] slot +27]
+func	0x0c60	menu_service_boiling_temp	Menu/screen handler (callback analysis) [via menu_records[10] slot +27]

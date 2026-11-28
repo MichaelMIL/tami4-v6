@@ -25,6 +25,18 @@ unit) plus the **ESP Wi-Fi bridge**. Quick orientation:
   Verify shell behaviour with `verify.py` / `vc.py`; render the idle text with the `/tmp/render_logo.py` harness
   (stubs the `cmd`/`dat` LCD wrappers and reconstructs the framebuffer).
 
+* **Rebuild toolchain (2026-10-20, `rebuild/`)** — *compile our own v3.5.13*: `rebuild/pipeline.py` regenerates
+  `rebuild/v3.5.13/PIC18F8621-3.5.13.asm`, a symbolic PIC18 source (every function named, labels, RAM-name
+  comments, `movlw low(x)/high(x)` pointer idioms, record-formatted ROM tables with `dw label`, strings as text)
+  that `rebuild/asm.py` assembles back to a **bit-identical** `PIC18F8621-3.5b.hex` (`verify.py` = 0 differences;
+  same for v3.47 in `rebuild/v3.47/`). Names: ~1100 ported from the v3.47 Ghidra names by function matching, the
+  ~300 new/changed ones (text shell, config setters, heating helpers, diagnostics screens) named by hand in
+  `rebuild/v3.5.13/names_manual.tsv`. **Pseudo-C of v3.5.13** with these names: `rebuild/v3.5.13/ghidra_out/all_functions.c`
+  (`rebuild/ghidra_decompile.py`; Ghidra 12.1.4 is in `~/tools` on this Mac with the native decompiler built).
+  Read `rebuild/README.md` first. Facts learned on the way: `main` is at **0xA05E** (0xA238 is its task-creation
+  block); the shell dispatches by command-table index through an `xorlw` chain (`shell_task` → `shell_cmd_*`);
+  menu records are 0x2B bytes in 3.5.13; the parameter table starts at 0xDDCE with `{id, name ptr, default, min, max, unit}`.
+
 * **⚠ `PIC18F8621_decompiled/` is firmware v3.47, NOT v3.5.13.** High-address function addresses there do **not**
   match the v3.5.13 image. All v3.5.13 display/shell addresses were found directly in `3.5b.hex` with the emulator.
   Don't trust `decompiled/` addresses for patching the live firmware.
@@ -44,6 +56,9 @@ unit) plus the **ESP Wi-Fi bridge**. Quick orientation:
   That is why the ESP uppercases idle text before `settext`.
 
 ### Open items (current work)
+0. **Rebuild toolchain** (`rebuild/`): try a first custom build from source (e.g. re-create the `par`/`settext`
+   patches as edits of the `.asm`) and compare with the `v3.5.13/patch_tools/` images; review the low-confidence
+   ported names (`[v3.47 match graph|reverse|fuzzy ...]` tags) against the pseudo-C; decode the new menu record fields.
 1. **Hardware-verify** the `par-settext` image on the unit: re-flash via PICkit, then check `par`/`par=i,v`,
    bulk `par`, the two-row idle text (`settext=GOOD|MORNING`), and the JUG WATER QTY menu edit. Nudge text
    position via `PAGE`/`XPOS` in `build_full.py` if needed.

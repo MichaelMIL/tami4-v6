@@ -1,0 +1,983 @@
+0344 fn_0344    size=  30 callers=['menu_restore_factory']
+      callees=['menu_default_back', 'lcd_clear', 'ui_to_ui_draw_title_word_2874', 'menu_set_cbs_enter_hi']
+      ram=['menu_edit_mode', 'menu_cb_enter']
+      head: movlb 0x1 ; movf 0xb8,0x0,0x1 ; bnz 0x34e ; goto 0x1ca4 ; call 0xd9bc,0x0
+0500 fn_0500    size=  12 callers=['fn_0536']
+      callees=['fn_a512', 'fn_2a1c']
+      ram=['menu_edit_mode']
+      head: movff 0x1b8,0xfe6 ; call 0xa512,0x0 ; goto 0x2a1c
+052C fn_052c    size=  10 callers=['fn_38de']
+      callees=['screen_energy_saving_draw']
+      head: movlw 0x8 ; movwf 0xf1,0x1 ; clrf 0xf2,0x1 ; goto 0x492
+0536 fn_0536    size=  62 callers=[]
+      callees=['lcd_clear', 'ui_callw_fn0450_2b5e', 'fn_0574', 'ui_to_ui_get_cfg_systemconfig2_2c1c', 'ui_set_text_a', 'ui_set_text_b', 'ui_set_menu_edit_mode_2386', 'screen_time_edit_setup_b']
+      ram=['cfg_systemconfig5', 'cfg_systemconfig6', 'cfg_systemconfig2']
+      head: movlb 0xe ; btfss 0xde,0x4,0x1 ; return 0x0 ; call 0xd9bc,0x0 ; movlw 0x22
+0574 fn_0574    size=  12 callers=['fn_0536']
+      callees=['menu_energy_saving_mode__050e', 'ui_set_menu_value_lo_26a6']
+      ram=['cfg_systemconfig2']
+      head: movlb 0xe ; btfsc 0xdb,0x0,0x1 ; bra 0x580 ; call 0x2732,0x0 ; bra 0x5a2
+08B0 fn_08b0    size=   8 callers=['fn_254e']
+      callees=['mod_set_clock_edit_minute_a750', 'ui_to_ui_draw_time_249e']
+      head: call 0xb24a,0x0 ; goto 0x2654
+08B8 fn_08b8    size=   8 callers=['fn_254e']
+      callees=['mod_set_clock_edit_minute_a760', 'ui_to_ui_draw_time_249e']
+      head: call 0xb25a,0x0 ; goto 0x2654
+08C0 fn_087a_on_back size=   8 callers=['screen_wakeup1_edit_minute']
+      callees=['ui_set_menu_value_lo_26a6', 'screen_wakeup1_edit_hour']
+      head: call 0x2732,0x0 ; goto 0x2a22
+08C8 fn_087a_on_enter size=  14 callers=['screen_wakeup1_edit_minute']
+      callees=['mod_get_clock_edit_minute_a74a', 'ui_set_menu_timer_reload_lo_269c', 'ui_to_menu_default_back_279e']
+      head: call 0xb244,0x0 ; call 0x2720,0x0 ; movlw 0x37 ; goto 0x2840
+0944 fn_08fa_on_back size=   8 callers=['screen_wakeup2_edit_minute']
+      callees=['ui_set_menu_value_lo_26a6', 'screen_wakeup2_edit_hour']
+      head: call 0x2732,0x0 ; goto 0x2a3e
+094C fn_08fa_on_enter size=  14 callers=['screen_wakeup2_edit_minute']
+      callees=['mod_get_clock_edit_minute_a74a', 'ui_set_menu_timer_reload_lo_269c', 'ui_to_menu_default_back_279e']
+      head: call 0xb244,0x0 ; call 0x2720,0x0 ; movlw 0x39 ; goto 0x2840
+0B5A fn_0b5a    size=  78 callers=[]
+      callees=['ui_to_param_read_max_2360', 'ui_set_menu_value_step_lo_2344', 'fn_2afa', 'fn_2638', 'fn_2af0', 'fn_266e', 'ui_callw_ui_to_eeprom_read_raw_228c', 'screen_cold_temp_bar', 'fn_2852']
+      ram=['cfg_systemconfig5', 'menu_cb_enter', 'menu_cb_enter_hi', 'menu_cb_up', 'menu_cb_up_hi', 'menu_cb_down']
+      head: movlb 0xe ; btfss 0xde,0x4,0x1 ; return 0x0 ; movlw 0x33 ; call 0x23ec,0x0
+0BA8 fn_0ba8    size=  10 callers=['fn_0b5a']
+      callees=['ui_to_menu_default_back_279e']
+      ram=['menu_value_lo']
+      head: movff 0x1f1,0xfe6 ; movlw 0x33 ; goto 0x2840
+0C7E fn_0c7e    size=  10 callers=['fn_2276']
+      callees=['ui_to_menu_default_back_279e']
+      ram=['menu_value_lo']
+      head: movff 0x1f1,0xfe6 ; movlw 0x15 ; goto 0x2840
+0CDC fn_0cdc    size=  32 callers=[]
+      callees=['ui_to_param_read_max_2360', 'ui_set_menu_value_step_lo_27d2', 'ui_chain_ui_get_TBLPTRL_ui_to_ui_draw_set__2992', 'ui_to_screen_mix_temp_bar_2bce', 'menu_set_cbs_enter_hi_d']
+      head: movlw 0x34 ; call 0x23ec,0x0 ; movlw 0x34 ; call 0x2864,0x0 ; call 0x2972,0x0
+11F0 fn_11f0    size=  52 callers=[]
+      callees=['lcd_clear', 'ui_draw_title', 'ui_stack_adjust_2800', 'ui_set_text_a', 'ui_set_text_b', 'screen_temp_sensor_values', 'fn_2c32', 'menu_set_cbs_back_hi_b']
+      ram=['cfg_systemconfig6', 'menu_edit_mode']
+      head: call 0xd9bc,0x0 ; movlw 0x8e ; movwf 0xe6,0x0 ; call 0x1b98,0x0 ; call 0x2856,0x0
+1230 fn_11e2_on_back_on_enter size=  14 callers=['screen_filter_new_old', 'screen_filter_new_old__11c0']
+      callees=['fn_11e2_on_back_on_enter__11f0', 'ui_set_menu_mode_2a06']
+      ram=['menu_edit_mode']
+      head: movlb 0x1 ; movf 0xb8,0x0,0x1 ; bz 0x123a ; goto 0x123e ; goto 0x29fc
+123E fn_11e2_on_back_on_enter__11f0 size=  26 callers=['fn_11e2_on_back_on_enter']
+      callees=['ui_word_filter_233c', 'ui_word_put_2_liter_jug_x0aunder_the_2a72', 'menu_set_cbs_back_hi']
+      head: call 0x23d6,0x0 ; call 0x2a96,0x0 ; movlw 0x58 ; movwf 0xc5,0x1 ; movlw 0x12
+1258 fn_11e2_on_enter size=  36 callers=['fn_11e2_on_back_on_enter__11f0']
+      callees=['ui_set_stat_GFI_247a', 'ui_word_filter_233c', 'ui_set_text_row_2b08', 'ui_stack_adjust_21f4', 'menu_set_cbs_enter_hi_e']
+      ram=['menu_cb_enter']
+      head: call 0x24fe,0x0 ; call 0x23d6,0x0 ; call 0x2b38,0x0 ; movlw 0x6 ; movwf 0xe6,0x0
+1414 fn_1414    size=  30 callers=[]
+      callees=['ui_set_menu_timer_lo_2ade', 'menu_set_cbs_noop_b', 'ui_draw_power_down', 'ui_draw_word']
+      head: call 0x2b1c,0x0 ; clrf 0xcf,0x1 ; clrf 0xd0,0x1 ; movlw 0x32 ; movwf 0xd1,0x1
+1432 fn_13b0_on_aux size=  10 callers=['screen_exit_power_down', 'fn_1414']
+      callees=['ui_set_menu_timer_lo_251e', 'ui_to_system_wake_2a58']
+      head: movlb 0x1 ; call 0x25e2,0x0 ; goto 0x2a78
+1534 fn_2220_on_aux size=   2 callers=['screen_service_resetting', 'ui_on_key_release']
+      callees=[]
+      head: reset 
+1838 fn_1780_on_enter size=  28 callers=['screen_installation_completed']
+      callees=['fn_a57e', 'eeprom_read_param', 'ui_to_system_wake_2a58']
+      ram=['cfg_systemconfig']
+      head: clrf 0xe6,0x0 ; call 0xa57e,0x0 ; movf 0xe5,0x1,0x0 ; movlw 0x25 ; movwf 0xe6,0x0
+1854 fn_1854    size= 166 callers=['menu_call_up_cb__1082', 'menu_call_down_cb__10aa', 'screen_language_select', 'fn_2580', 'fn_4c66']
+      callees=['fn_2b04', 'ui_get_menu_table_ptr_lo_2b3c', 'fn_27ba', 'ui_get_c18_tmp0_2b52', 'ui_get_TBLPTRL_2b68', 'ui_get_TBLPTRL_22ba', 'ui_draw_title', 'ui_get_TBLPTRL_2c14', 'ui_get_c18_tmp0_29d6', 'fn_1902']
+      ram=['c18_tmp0', 'c18_tmp1', 'menu_table_ptr_lo', 'menu_table_ptr_hi']
+      head: call 0x2b04,0x0 ; call 0x2b62,0x0 ; call 0x27ba,0x0 ; movf 0xf5,0x0,0x0 ; movwf 0x14,0x0
+18FA fn_18fa    size=   8 callers=['fn_1902']
+      callees=[]
+      ram=['c18_tmp1', 'c18_tmp0']
+      head: movff 0x15,0xffa ; movf 0x14,0x0,0x0 ; movwf 0xf9,0x0
+1902 fn_1902    size=  92 callers=['fn_1854', 'task_heating__c8ae']
+      callees=['fn_18fa', 'ui_set_ui_wake_pending_244a', 'ui_to_ui_get_menu_table_ptr_lo_29cc', 'ui_get_TBLPTRL_29e8', 'fn_2a90', 'ui_callw_fncfc6_238c', 'mod_set_lcd_delay_counter_cf6e', 'ui_c18_epilogue_21d8']
+      ram=['menu_item']
+      head: rcall 0x18fa ; bra 0x1948 ; movlw 0x1 ; movf 0xdb,0x0,0x0 ; addwf 0xdf,0x0,0x0
+2276 fn_2276    size=  72 callers=['menu_install_boiling_temp', 'menu_service_boiling_temp']
+      callees=['ui_callw_ui_to_eeprom_read_raw_228c', 'fn_2afa', 'fn_28a6', 'ui_push_args_01_46_03_ui_to_ui_draw_temp_value_0cae', 'fn_2af0', 'screen_cold_temp_bar', 'fn_2852']
+      ram=['menu_cb_enter', 'menu_cb_enter_hi', 'menu_cb_up', 'menu_cb_up_hi', 'menu_cb_down']
+      head: movwf 0xf7,0x1 ; clrf 0xf8,0x1 ; movlw 0x15 ; rcall 0x285c ; clrf 0xe6,0x0
+254E fn_254e    size=  26 callers=['screen_wakeup1_edit_minute', 'screen_wakeup2_edit_minute']
+      callees=['ui_set_menu_value_lo_2bae', 'fn_2b26']
+      head: movlw 0x1 ; rcall 0x2bde ; clrf 0xe6,0x0 ; rcall 0x2b26 ; movlw 0xb8
+2580 fn_2580    size=   8 callers=['menu_language', 'menu_call_enter_cb__0fa8', 'ui_set_menu_item_1016__101e', 'menu_call_back_cb__1064', 'ui_to_menu_draw_13d8', 'screen_language_select_on_enter']
+      callees=['lcd_clear', 'fn_1854']
+      head: call 0xd9bc,0x0 ; goto 0x1854
+2638 fn_2638    size=  12 callers=['menu_cold_water_temp__0aae', 'fn_0b5a']
+      callees=['fn_28a6']
+      head: movlw 0x50 ; movwf 0xe6,0x0 ; movlw 0x2 ; rcall 0x28a6 ; clrf 0xe6,0x0
+266E fn_266e    size=  10 callers=['menu_cold_water_temp__0aae', 'fn_0b5a']
+      callees=['fn_28a6']
+      head: movlw 0x50 ; movwf 0xe6,0x0 ; movlw 0x6 ; goto 0x28a6
+274A fn_274a    size=  14 callers=['ui_to_screen_tank_filling_16d2__16da', 'ui_to_screen_tank_filling_1732__173a']
+      callees=['screen_tank_filling']
+      ram=['c18_tmp0']
+      head: call 0x1600,0x0 ; movwf 0x14,0x0 ; movlw 0x7 ; subwf 0xe1,0x1,0x0 ; movf 0x14,0x0,0x0
+27BA fn_27ba    size=   6 callers=['menu_call_back_cb__104c', 'fn_1854']
+      callees=['ui_get_TBLPTRL_2c14']
+      head: rcall 0x2c3a ; tblrd*  ; return 0x0
+2852 fn_2852    size=   4 callers=['menu_energy_saving_mode__050e', 'menu_power_down_mode', 'menu_clock_day', 'menu_cold_water_temp__0aae', 'fn_0b5a', 'menu_hot_water_qty']
+      callees=['fn_2baa']
+      head: goto 0x2baa
+28A6 fn_28a6    size=  10 callers=['fn_2276', 'fn_2638', 'fn_266e']
+      callees=['ui_to_ui_draw_temp_value_2356', 'ui_compare_multibyte_2b1e']
+      head: movwf 0xe6,0x0 ; call 0x9de,0x0 ; goto 0x2b8e
+2A1C fn_2a1c    size=   6 callers=['menu_energy_saving_mode_on_enter', 'fn_0500', 'menu_clock_day_on_enter']
+      callees=['menu_default_back']
+      head: movf 0xe5,0x1,0x0 ; goto 0x1ca4
+2A82 fn_2a82    size=  14 callers=['ui_to_menu_draw_item_line_270e', 'ui_draw_title']
+      callees=['ui_frame_push_args_25cc', 'txt_set_ui_hold_counter_98fc']
+      head: rcall 0x2682 ; call 0x8b50,0x0 ; movf 0xe5,0x1,0x0 ; movf 0xe5,0x1,0x0 ; movf 0xe5,0x1,0x0
+2A90 fn_2a90    size=   6 callers=['ui_draw_temp_units__0a64', 'fn_1902', 'ui_to_menu_draw_item_line_270e', 'ui_stack_adjust_21f4', 'ui_callw_txt_set_ui_hold_counter_25b4', 'ui_to_txt_set_ui_hold_counter_2594']
+      callees=['txt_set_ui_hold_counter_98fc']
+      head: movwf 0xe6,0x0 ; goto 0x8b50
+2AF0 fn_2af0    size=  10 callers=['menu_cold_water_temp__0aae', 'fn_0b5a', 'fn_2276']
+      callees=[]
+      ram=['menu_value_step_lo', 'menu_value_step_hi']
+      head: movff 0x1f7,0xfe6 ; movff 0x1f8,0xfe6 ; return 0x0
+2AFA fn_2afa    size=  10 callers=['menu_cold_water_temp__0aae', 'fn_0b5a', 'fn_2276']
+      callees=[]
+      ram=['menu_value_max_lo', 'menu_value_max_hi']
+      head: movff 0x1f5,0xfe6 ; movff 0x1f6,0xfe6 ; return 0x0
+2B04 fn_2b04    size=   8 callers=['screen_fill_tanks_on_timeout', 'fn_1854']
+      callees=['ui_c18_prologue_2166']
+      head: rcall 0x236c ; movlw 0x2 ; addwf 0xe1,0x1,0x0 ; return 0x0
+2B26 fn_2b26    size=  10 callers=['screen_time_edit_setup', 'screen_clock_edit_hour', 'fn_254e']
+      callees=['ui_draw_time']
+      head: call 0x70e,0x0 ; movf 0xe5,0x1,0x0 ; movlb 0x1 ; return 0x0
+2BAA fn_2baa    size=   8 callers=['screen_param_checksum__0c06', 'ui_to_menu_set_cbs_down_hi_2882', 'fn_2852']
+      callees=['fn_2c32']
+      head: movwf 0xcc,0x1 ; rcall 0x2c32 ; movwf 0xc8,0x1 ; return 0x0
+2C32 fn_2c32    size=   8 callers=['menu_replacement', 'fn_11f0', 'menu_set_cbs_back_default', 'menu_set_cbs_enter_hi', 'fn_2baa']
+      callees=[]
+      head: movlw 0xa4 ; movwf 0xc7,0x1 ; movlw 0x1c ; return 0x0
+314E fn_314e    size= 338 callers=['ui_on_key_press__2f4c']
+      callees=['dispense_cold_cup', 'ser_param_tcoldpress_5002', 'ui_to_eeprom_read_param_4f64', 'ser_test_value_50a4', 'ui_get_cfg_systemconfig5_4f8a', 'ui_push_args_85_ui_set_ui_message_timer_4dc8', 'heating_get_state', 'fn_ac4c', 'fn_acd6', 'mod_to_hot_temp_read_top_c932']
+      ram=['key_cold_hold_lo', 'key_cold_hold_hi', 'ui_screen', 'ui_substate', 'ui_return_screen', 'cfg_systemconfig5', 'ui_menu_active']
+      head: movf 0xe7,0x0,0x0 ; bsf 0xd8,0x0,0x0 ; subfwb 0x6f,0x0,0x1 ; bnc 0x3162 ; call 0xacb6,0x0
+34EC fn_34ec    size=  40 callers=['ui_update__3370', 'shell_cmd_testing_mode']
+      callees=['ui_frag_4c90', 'clock_display_off', 'lcd_clear', 'ui_c18_epilogue_4d6e']
+      ram=['ui_menu_active', 'ui_service_hold_counter', 'cfg_systemconfig4']
+      head: call 0x4d3e,0x0 ; movlb 0x2 ; movf 0x99,0x0,0x1 ; bnz 0x3510 ; call 0xb026,0x0
+3514 fn_3514    size=  32 callers=['fn_314e', 'shell_cmd_testing_mode', 'gfx_anim_icon_c']
+      callees=['ui_to_eeprom_read_param_4f64', 'lcd_clear', 'ui_select_home_screen']
+      ram=['ui_menu_active', 'ui_service_hold_counter', 'cfg_systemconfig4']
+      head: movlb 0x2 ; movf 0x99,0x0,0x1 ; bz 0x3532 ; clrf 0x99,0x1 ; movlb 0x0
+3648 fn_3648    size= 164 callers=['fn_373a', 'fn_4e54']
+      callees=['ui_frag_4c90', 'fn_4f22', 'ser_get_c18_tmp1_5010', '__divs16', 'fmt_int', 'fmt_byte', 'ser_pop3_return_50b8', 'fn_4fc4', 'ui_c18_epilogue_4d6e']
+      ram=['cfg_systemconfig3', 'c18_tmp0', 'c18_tmp1', 'math_barg_lo', 'math_barg_hi', 'math_aarg_lo', 'math_aarg_hi']
+      head: call 0x4d3e,0x0 ; movlw 0x6 ; addwf 0xe1,0x1,0x0 ; movlb 0xe ; movf 0xdc,0x0,0x1
+36EC fn_36ec    size=  78 callers=['fn_373a']
+      callees=['heating_get_state']
+      ram=['c18_tmp0']
+      head: call 0xac8c,0x0 ; xorlw 0x2 ; bz 0x3724 ; xorlw 0x2 ; bz 0x371c
+373A fn_373a    size= 420 callers=['ui_refresh_screen__4228']
+      callees=['ui_frag_4c90', 'ui_draw_title', 'ui_callw_fncfc6_4c62', 'ui_callw_mod_set_lcd_text_flag_4c48', 'hot_temp_read_top', 'fn_4e54', 'fn_ad3a', 'fn_4fe4', 'hot_temp_read_bottom', 'fn_3648']
+      ram=['cfg_systemconfig6', 'heater_power_level', 'cfg_systemconfig3', 'c18_tmp4', 'c18_tmp5', 'c18_tmp6', 'c18_tmp7', 'math_res0', 'math_res1', 'math_aarg_lo']
+      head: call 0x4d3e,0x0 ; movlw 0x8 ; addwf 0xe1,0x1,0x0 ; movlw 0x5f ; movwf 0xe6,0x0
+38DE fn_38de    size= 254 callers=['fn_373a']
+      callees=['fn_4f22', 'fn_a530', 'fn_4d82', 'fn_4d70', 'ui_callw_fncfc6_4c62', 'ser_to_ser_get_serial_ptr_lo_7a58', 'ui_callw_mod_set_lcd_text_flag_4c48', 'fn_4e20', 'ser_stack_adjust_502e', 'cold_temp_read_ch4']
+      ram=['c18_tmp4']
+      head: call 0x4f22,0x0 ; call 0xa530,0x0 ; call 0x4d82,0x0 ; movwf 0x18,0x0 ; movlw 0x6
+39DC fn_39dc    size= 112 callers=['fn_38de']
+      callees=['fn_e95c', 'fn_4dfc', 'fn_4e9c', 'fmt_int', 'ser_pop3_return_50b8', 'fn_4d70', 'ser_stack_adjust_502e', 'ui_callw_fncfc6_4c62', 'ui_callw_mod_set_lcd_text_flag_4c48', 'fn_4e20']
+      head: call 0xe95c,0x0 ; iorlw 0x0 ; bz 0x3a0c ; call 0xe95c,0x0 ; call 0x4dfc,0x0
+3A4C fn_3a4c    size=  82 callers=['fn_39dc']
+      callees=['ser_stack_adjust_502e', 'ser_stack_adjust_505a', 'fn_4e20', 'ui_callw_fncfc6_4c62', 'ui_callw_mod_set_lcd_text_flag_4c48', 'ui_to_eeprom_read_param_4f64', 'fn_4e54', 'fn_4918', 'ui_c18_epilogue_4d6e']
+      head: movlw 0xe2 ; movwf 0xe6,0x0 ; movlw 0x64 ; call 0x4fee,0x0 ; movlw 0x6
+4092 fn_4092    size=  28 callers=['ui_refresh_screen__408a']
+      callees=['ui_param_tboil_4de4', 'fn_40ae']
+      ram=['c18_tmp0', 'c18_tmp1']
+      head: movf 0x14,0x0,0x0 ; subwf 0xd8,0x0,0x1 ; movf 0x15,0x0,0x0 ; subwfb 0xd9,0x0,0x1 ; bnc 0x40b4
+40AE fn_40ae    size= 326 callers=['fn_4092']
+      callees=['__divs16', 'fn_ac4c', 'ser_set_ui_screen_5080', 'mod_get_popup_index_e2d0', 'clock_draw', 'ui_to_txt_to_text_draw_char_4fb2', 'ui_stack_adjust_4dde', 'text_draw_word', 'ui_to_ser_to_text_draw_word_4d7a', 'ui_draw_progress_popup']
+      ram=['c18_tmp0', 'c18_tmp1', 'math_aarg_lo', 'math_aarg_hi', 'math_barg_lo', 'math_barg_hi', 'ui_substate', 'cfg_systemconfig5', 'heater_power_level', 'ui_screen']
+      head: movf 0xe7,0x0,0x0 ; subwf 0xd2,0x0,0x1 ; bc 0x40b8 ; clrf 0xb5,0x1 ; bra 0x40bc
+43BE fn_43be    size=  86 callers=['task_tick_10ms']
+      callees=[]
+      ram=['keys_current', 'key_cold_hold_hi', 'key_cold_hold_lo', 'c18_tmp0', 'c18_tmp1', 'cfg_systemconfig5', 'key_hot_hold_hi', 'key_hot_hold_lo']
+      head: movlb 0x2 ; btfss 0x9a,0x0,0x1 ; bra 0x43ec ; movlb 0x0 ; rlcf 0xcf,0x0,0x1
+4414 fn_4414    size=   2 callers=['screen_fill_tanks_on_timeout']
+      callees=[]
+      head: return 0x0
+473C fn_473c    size=  30 callers=['fn_4fda', 'beep_and_halt']
+      callees=['ui_frag_4c90', 'ui_to_eeprom_read_param_4f64', 'fn_c688', 'ser_pop3_return_50b8', 'ui_c18_epilogue_4d6e']
+      head: rcall 0x4d3e ; movlw 0xfe ; movff 0xfdb,0xfe6 ; movlw 0x24 ; rcall 0x4d5c
+475A fn_475a    size=  12 callers=['fn_7dd6']
+      callees=['ui_frag_4c90', 'ui_c18_epilogue_4d6e']
+      head: rcall 0x4d3e ; movlw 0xfd ; movf 0xdb,0x0,0x0 ; movlb 0x2 ; iorwf 0x9b,0x1,0x1
+4766 fn_4766    size=  12 callers=['fn_7f14']
+      callees=['ui_frag_4c90', 'ui_c18_epilogue_4d6e']
+      head: rcall 0x4d3e ; movlw 0xfd ; comf 0xdb,0x0,0x0 ; movlb 0x2 ; andwf 0x9b,0x1,0x1
+47F4 fn_47f4    size= 292 callers=['fn_4918', 'fn_832a']
+      callees=['ui_frag_4c90', 'fn_4cb4', 'fn_4ee0', 'ui_c18_epilogue_4d6e']
+      ram=['cooling_fault', 'heating_fault', 'uv_alarm_code', 'compressor_fault', 'heater_fault', 'inlet_valve_fault', 'cold_valve_fault', 'hot_valve_fault', 'device_sensor_fault', 'dryer_sensor_fault']
+      head: rcall 0x4d3e ; movlw 0x4 ; addwf 0xe1,0x1,0x0 ; clrf 0xde,0x0 ; clrf 0xde,0x0
+4918 fn_4918    size= 154 callers=['fn_3a4c', 'clock_draw']
+      callees=['ui_frag_4c90', 'fn_4e1c', 'ui_get_cfg_systemconfig2_4e02', 'strcpy_rom2ram', 'fn_47f4', 'fn_49b2']
+      ram=['c18_tmp0', 'c18_tmp1', 'c18_tmp2', 'c18_tmp3', 'math_res0', 'math_res1', 'math_aarg_lo', 'math_aarg_hi']
+      head: rcall 0x4d3e ; movlw 0x6 ; addwf 0xe1,0x1,0x0 ; movlw 0x4 ; clrf 0xdb,0x0
+49B2 fn_49b2    size= 118 callers=['fn_4918']
+      callees=['fn_4cb4', 'fmt_byte', 'ser_pop3_return_50b8', 'fn_4a28']
+      ram=['c18_tmp0', 'c18_tmp1', 'c18_tmp2', 'c18_tmp3']
+      head: movf 0xe7,0x0,0x0 ; subwf 0x14,0x0,0x0 ; bc 0x4a96 ; movlw 0x1 ; movwf 0x14,0x0
+4A28 fn_4a28    size= 310 callers=['fn_49b2']
+      callees=['ui_frame_access_4be8', 'fn_4cb4', 'ui_get_cfg_systemconfig2_4e02', 'fn_4e1c', 'word_lookup_a', 'strcpy_rom2ram', 'ui_to_text_draw_char_4fa8', 'ui_callw_fncfc6_4c62', 'mod_set_lcd_text_flag_ca7c', 'ui_c18_epilogue_4d6e']
+      ram=['c18_tmp1', 'c18_tmp0', 'ui_menu_active', 'uv_alarm_code', 'c18_tmp2', 'c18_tmp4', 'c18_tmp3', 'c18_tmp5']
+      head: movf 0xe7,0x0,0x0 ; bsf 0xd8,0x0,0x0 ; subfwb 0x15,0x0,0x0 ; bc 0x4a34 ; movlw 0x2
+4C66 fn_4c66    size=  14 callers=['shell_cmd_set_language']
+      callees=['ui_get_ui_screen_4ee4', 'lcd_clear', 'fn_1854']
+      head: rcall 0x4e86 ; bnz 0x4c72 ; call 0xd9bc,0x0 ; call 0x1854,0x0 ; return 0x0
+4CB4 fn_4cb4    size=  10 callers=['fn_47f4', 'fn_49b2', 'fn_4a28', 'fn_4ee0']
+      callees=[]
+      head: movff 0xfd9,0xfe9 ; movff 0xfda,0xfea ; return 0x0
+4D70 fn_4d70    size=  12 callers=['fn_38de', 'fn_39dc', 'fn_4fc4']
+      callees=['fn_4f22', 'mod_set_lcd_text_flag_ca7c']
+      head: rcall 0x4f22 ; call 0xd186,0x0 ; movf 0xe5,0x1,0x0 ; movf 0xe5,0x1,0x0 ; return 0x0
+4D82 fn_4d82    size=  22 callers=['fn_373a', 'fn_38de']
+      callees=['fn_4f6a', 'ltoa']
+      ram=['math_res0', 'math_res1', 'math_aarg_lo', 'math_aarg_hi']
+      head: rcall 0x4f6a ; movff 0x6,0xfe6 ; movff 0x7,0xfe6 ; movff 0x8,0xfe6 ; movff 0x9,0xfe6
+4DA6 fn_4da6    size=   6 callers=['ui_second_tick', 'ui_second_tick__46b8']
+      callees=['ui_get_math_res0_4fdc', 'fn_4f36']
+      head: rcall 0x4f58 ; goto 0x4f36
+4DAC fn_4dac    size=   6 callers=['ui_on_key_press', 'ui_on_key_press__2f4c']
+      callees=['fn_4fda']
+      head: movlw 0xf0 ; goto 0x4fda
+4DFC fn_4dfc    size=  22 callers=['fn_373a', 'fn_39dc']
+      callees=[]
+      head: movwf 0xe6,0x0 ; movf 0xd9,0x0,0x0 ; addlw 0x6 ; movwf 0xe9,0x0 ; movff 0xfda,0xfea
+4E1C fn_4e1c    size=   4 callers=['fn_4918', 'fn_4a28']
+      callees=['ser_ptr_add_5022']
+      head: movf 0xdb,0x0,0x0 ; bra 0x4fce
+4E20 fn_4e20    size=  10 callers=['fn_373a', 'fn_38de', 'fn_39dc', 'fn_3a4c']
+      callees=['fn_d396']
+      head: movwf 0xe6,0x0 ; call 0xd396,0x0 ; movf 0xe5,0x1,0x0 ; return 0x0
+4E2A fn_4e2a    size=   8 callers=['ui_refresh_screen', 'ui_refresh_screen__3c12', 'ui_refresh_screen__3cc4', 'ui_refresh_screen__3d6c', 'ui_refresh_screen__3df2', 'ui_refresh_screen__3e90']
+      callees=[]
+      ram=['ui_menu_active']
+      head: movwf 0xb3,0x1 ; movlb 0x2 ; movf 0x99,0x0,0x1 ; return 0x0
+4E32 fn_4e32    size=   8 callers=['ui_refresh_screen__3d3a', 'ui_refresh_screen__3d6c', 'ui_refresh_screen__3df2', 'ui_refresh_screen__3e90', 'ui_refresh_screen__3eac', 'ui_refresh_screen__3ece']
+      callees=[]
+      ram=['ui_return_screen']
+      head: movlw 0x1b ; movlb 0x0 ; subwf 0xb4,0x0,0x1 ; return 0x0
+4E54 fn_4e54    size=  10 callers=['fn_373a', 'fn_38de', 'fn_3a4c']
+      callees=['fn_3648']
+      head: movwf 0xe6,0x0 ; call 0x3648,0x0 ; movf 0xe5,0x1,0x0 ; return 0x0
+4E72 fn_4e72    size=  10 callers=['ui_second_tick', 'ui_second_tick__46b8', 'ui_second_tick__4710']
+      callees=[]
+      head: movf 0xe5,0x1,0x0 ; movlb 0x0 ; movf 0xbf,0x0,0x1 ; sublw 0x2 ; return 0x0
+4E9C fn_4e9c    size=  10 callers=['fn_373a', 'fn_39dc']
+      callees=['fn_4f22']
+      head: rcall 0x4f22 ; movlw 0x6 ; movff 0xfdb,0xfe6 ; return 0x0
+4EE0 fn_4ee0    size=   8 callers=['fn_47f4']
+      callees=['fn_4cb4']
+      head: rcall 0x4cb4 ; movf 0xee,0x1,0x0 ; movf 0xee,0x1,0x0 ; return 0x0
+4F22 fn_4f22    size=  10 callers=['fn_3648', 'fn_373a', 'fn_38de', 'fn_4d70', 'fn_4e9c']
+      callees=[]
+      head: movff 0xfd9,0xfe6 ; movff 0xfda,0xfe6 ; return 0x0
+4F36 fn_4f36    size=  20 callers=['ui_second_tick__4710', 'fn_4da6']
+      callees=['ui_draw_temp_units']
+      ram=['c18_tmp2']
+      head: call 0xa6a,0x0 ; movwf 0x16,0x0 ; movlw 0x5 ; subwf 0xe1,0x1,0x0 ; movf 0x16,0x0,0x0
+4F6A fn_4f6a    size=  18 callers=['fn_373a', 'fn_4d82']
+      callees=[]
+      ram=['math_res0', 'c18_tmp0', 'math_res1', 'c18_tmp1', 'math_aarg_lo', 'c18_tmp2', 'math_aarg_hi', 'c18_tmp3']
+      head: movff 0x6,0x14 ; movff 0x7,0x15 ; movff 0x8,0x16 ; movff 0x9,0x17 ; return 0x0
+4FC4 fn_4fc4    size=  10 callers=['fn_3648', 'fn_373a']
+      callees=['fn_4d70', 'mod_get_lcd_text_width_ca24']
+      head: rcall 0x4d70 ; movlw 0x20 ; movwf 0xe6,0x0 ; goto 0xd0f8
+4FDA fn_4fda    size=  10 callers=['ui_on_key_press', 'ui_init__4416', 'fn_4dac']
+      callees=['fn_473c']
+      head: movwf 0xe6,0x0 ; call 0x473c,0x0 ; movf 0xe5,0x1,0x0 ; return 0x0
+4FE4 fn_4fe4    size=  10 callers=['fn_373a', 'ui_callw_mod_set_lcd_text_flag_4c48']
+      callees=['mod_set_lcd_text_flag_ca68']
+      head: movwf 0xe6,0x0 ; call 0xd15e,0x0 ; movf 0xe5,0x1,0x0 ; return 0x0
+7988 fn_7988    size=   2 callers=['shell_dispatch_part2', 'shell_cmd_set_production_mode']
+      callees=[]
+      head: reset 
+7996 fn_7996    size=   8 callers=[]
+      callees=['fn_79a4']
+      head: movlw 0x7e ; movwf 0xe6,0x0 ; movlw 0x6b ; bra 0x79a4
+79A4 fn_79a4    size=  12 callers=['fn_7996']
+      callees=['fn_837c', 'shell_print_ok', 'fn_83a4']
+      head: call 0x837c,0x0 ; call 0x82f2,0x0 ; goto 0x83a4
+7D0C fn_7d0c    size=  16 callers=['shell_cmd_get_hwt_type']
+      callees=['fn_7f88']
+      strings=['Plastic  ']
+      head: movlw 0xe0 ; movwf 0xe6,0x0 ; movlw 0x6a ; movwf 0xe6,0x0 ; rcall 0x7f88
+7DC4 fn_7dc4    size=  18 callers=['shell_cmd_manual_press']
+      callees=['fn_7dd6']
+      head: subwf 0x3d,0x0,0x1 ; movlw 0x0 ; subwfb 0x3e,0x0,0x1 ; bc 0x7e28 ; movlw 0x1
+7DD6 fn_7dd6    size=  44 callers=['fn_7dc4']
+      callees=['fn_fe92', 'fn_8388', 'fn_475a', 'fn_841e']
+      head: subwf 0x3f,0x0,0x1 ; movlw 0x0 ; subwfb 0x40,0x0,0x1 ; bnc 0x7e28 ; movf 0x3d,0x0,0x1
+7F12 fn_7f12    size=   2 callers=['serial_create_task']
+      callees=[]
+      head: return 0x0
+7F14 fn_7f14    size= 102 callers=['task_second']
+      callees=['fn_839a', 'dispense_stop_all', 'fn_8468', 'fn_83ec', 'fn_fe92', 'fn_8388', 'fn_4766', 'fn_83a4']
+      ram=['c18_tmp0', 'c18_tmp1']
+      head: rcall 0x839a ; movf 0xe6,0x1,0x0 ; movlb 0x1 ; movlw 0x0 ; bsf 0xd8,0x0,0x0
+7F7A fn_7f7a    size=  14 callers=['fn_84c6']
+      callees=['fn_839a', 'fn_83a4']
+      head: rcall 0x839a ; btfss 0xa4,0x4,0x0 ; bra 0x7f7c ; movlw 0xfe ; movf 0xdb,0x0,0x0
+7F88 fn_7f88    size=  40 callers=['fn_7d0c', 'shell_error_reply', 'fn_84e2']
+      callees=['fn_839a', 'fn_84c6', 'fn_83a4']
+      head: rcall 0x839a ; movlw 0xfd ; movff 0xfdb,0xff6 ; incf 0xdb,0x1,0x0 ; movlw 0xfe
+7FB0 fn_7fb0    size=  38 callers=['fn_8004']
+      callees=['fn_839a', 'fn_84c6', 'fn_83a4']
+      head: rcall 0x839a ; movlw 0xfd ; movff 0xfdb,0xfe9 ; incf 0xdb,0x1,0x0 ; movlw 0xfe
+7FD6 fn_7fd6    size=  46 callers=['fn_83ac']
+      callees=['fn_839a', 'fn_84c6', 'fn_83a4']
+      ram=['c18_tmp0', 'c18_tmp1']
+      head: rcall 0x839a ; movlw 0xfc ; movff 0xfdb,0x14 ; decf 0xdb,0x1,0x0 ; movlw 0xfd
+8004 fn_8004    size=  30 callers=['fn_8056']
+      callees=['fn_839a', 'fn_842e', 'ui_frame_access_4e3c', 'mod_frag_f5c4', 'fn_8400', 'fn_83ac', 'fn_7fb0', 'fn_83a4']
+      ram=['c18_tmp2', 'c18_tmp0']
+      head: rcall 0x839a ; rcall 0x842e ; rcall 0x84cc ; call 0xf970,0x0 ; rcall 0x8400
+8022 fn_8022    size=  52 callers=['shell_dispatch_part2', 'fn_8160']
+      callees=['fn_839a', 'fn_842e', 'fn_f98c', 'fn_8400', 'fn_83ac', 'fn_84e2', 'fn_83a4']
+      ram=['c18_tmp4', 'c18_tmp5', 'c18_tmp6', 'math_res1', 'c18_tmp2', 'c18_tmp0', 'math_aarg_lo']
+      head: rcall 0x839a ; rcall 0x842e ; movlw 0xfd ; movff 0xfdb,0x18 ; movlw 0xfe
+8056 fn_8056    size=  76 callers=['fn_845c']
+      callees=['fn_839a', 'ui_calc_array_ptr_4c3a', 'ltoa', 'fn_8004', 'ser_pop3', 'fn_83a4']
+      ram=['c18_tmp0']
+      head: rcall 0x839a ; movlw 0x10 ; addwf 0xe1,0x1,0x0 ; movff 0xfd9,0xfe6 ; movff 0xfda,0xfe6
+80A2 fn_80a2    size=  46 callers=['shell_dispatch_part2', 'shell_error_reply', 'fn_8382']
+      callees=['fn_839a', 'ser_push_tmp_ptr', 'fn_845c', 'fn_83a4']
+      ram=['c18_tmp0', 'c18_tmp1', 'c18_tmp2', 'c18_tmp3']
+      head: rcall 0x839a ; movlw 0xfc ; movff 0xfdb,0xfe6 ; movlw 0xfd ; movff 0xfdb,0x14
+80D8 fn_80d8    size= 136 callers=[]
+      callees=['ui_calc_array_ptr_4c3a', 'fn_84c6', 'fn_83a4']
+      ram=['c18_tmp0', 'c18_tmp4', 'c18_tmp1', 'c18_tmp2', 'c18_tmp3']
+      head: movwf 0xdf,0x0 ; movff 0xfdf,0x14 ; rlcf 0x14,0x0,0x0 ; bc 0x8152 ; movf 0xdf,0x0,0x0
+8160 fn_8160    size=  84 callers=['shell_cmd_output', 'fn_81b4']
+      callees=['fn_839a', 'fn_84b8', 'fn_83cc', 'fn_8022', 'ser_pop3', 'fn_81d8', 'fn_848e', 'fn_83a4']
+      ram=['c18_tmp0', 'c18_tmp1']
+      head: rcall 0x839a ; movlw 0x2 ; movwf 0xe6,0x0 ; movlw 0xfe ; movff 0xfdb,0x14
+81B4 fn_81b4    size=  36 callers=['shell_cmd_output']
+      callees=['fn_839a', 'fn_837c', 'fn_8160', 'fn_83a4']
+      strings=['Outputs:']
+      head: rcall 0x839a ; movf 0xe6,0x1,0x0 ; movlw 0xc3 ; movwf 0xe6,0x0 ; movlw 0x6a
+81D8 fn_81d8    size= 108 callers=['fn_8160']
+      callees=['fn_839a', 'mod_frame_access_d6f0', 'fn_83a4']
+      head: rcall 0x839a ; rcall 0x843e ; bnc 0x81e2 ; movlw 0xff ; bra 0x8242
+8244 fn_8244    size= 174 callers=['shell_cmd_output']
+      callees=['fn_839a', 'mod_frame_access_d6f0', 'fn_83a4']
+      head: rcall 0x839a ; rcall 0x843e ; bnc 0x824e ; movlw 0x81 ; bra 0x82f0
+830E fn_830e    size=  28 callers=[]
+      callees=['fn_848e', 'fn_84a4']
+      head: movlw 0x12 ; rcall 0x848e ; movlb 0x1 ; clrf 0x9,0x1 ; movlw 0x12
+832A fn_832a    size=  82 callers=['shell_cmd_get_errors_bitmap']
+      callees=['fn_47f4', 'fn_84a4', 'shell_print_ok']
+      ram=['math_res0', 'math_res1', 'math_aarg_lo', 'math_aarg_hi', 'c18_tmp0', 'c18_tmp1', 'c18_tmp2', 'c18_tmp3']
+      head: call 0x47f4,0x0 ; movff 0x6,0x105 ; movff 0x7,0x106 ; movff 0x8,0x107 ; movff 0x9,0x108
+837C fn_837c    size=   6 callers=['fn_79a4', 'shell_dispatch_part2', 'shell_cmd_get_hwt_type', 'shell_cmd_get_wu', 'fn_81b4', 'fn_84b0']
+      callees=['fn_84e2']
+      head: movwf 0xe6,0x0 ; goto 0x84e2
+8382 fn_8382    size=   6 callers=['fn_848e', 'fn_8498', 'fn_84a4', 'fn_84b8']
+      callees=['fn_80a2', 'ser_pop3']
+      head: rcall 0x80a2 ; goto 0x84be
+8388 fn_8388    size=  18 callers=['fn_7dd6', 'fn_7f14', 'fn_8498']
+      callees=[]
+      ram=['c18_tmp0', 'c18_tmp1']
+      head: movff 0xff3,0x14 ; movff 0xff4,0x15 ; movff 0xff3,0xfe6 ; movff 0xff4,0xfe6 ; return 0x0
+839A fn_839a    size=  10 callers=['fn_7f14', 'fn_7f7a', 'fn_7f88', 'fn_7fb0', 'fn_7fd6', 'fn_8004']
+      callees=[]
+      head: movff 0xfd9,0xfe6 ; movff 0xfe1,0xfd9 ; return 0x0
+83A4 fn_83a4    size=   8 callers=['fn_79a4', 'fn_7f14', 'fn_7f7a', 'fn_7f88', 'fn_7fb0', 'fn_7fd6']
+      callees=[]
+      head: movf 0xe5,0x1,0x0 ; movff 0xfe7,0xfd9 ; return 0x0
+83AC fn_83ac    size=  22 callers=['fn_8004', 'fn_8022']
+      callees=['fn_7fd6', 'ser_pop3', 'ui_frame_access_4e3c']
+      ram=['c18_tmp3', 'c18_tmp1', 'c18_tmp0']
+      head: subwfb 0x17,0x0,0x0 ; movwf 0x15,0x0 ; movff 0x14,0xfe6 ; movwf 0xe6,0x0 ; movlw 0x20
+83CC fn_83cc    size=   8 callers=['fn_8160', 'fn_84a4']
+      callees=['fn_84c6']
+      head: movlw 0x2c ; movwf 0xe6,0x0 ; goto 0x84c6
+83EC fn_83ec    size=  20 callers=['fn_7f14']
+      callees=[]
+      head: clrf 0xea,0x0 ; rlcf 0xdf,0x0,0x0 ; andlw 0xfe ; rlcf 0xea,0x1,0x0 ; movwf 0xe9,0x0
+8400 fn_8400    size=  14 callers=['fn_8004', 'fn_8022']
+      callees=['ser_pop3']
+      ram=['c18_tmp3', 'c18_tmp2']
+      head: rcall 0x84be ; movff 0xfe7,0x17 ; movf 0xe5,0x1,0x0 ; movff 0xfe7,0x16 ; return 0x0
+841E fn_841e    size=  16 callers=['fn_7dd6', 'serial_init']
+      callees=[]
+      head: bcf 0xd8,0x0,0x0 ; rlcf 0xe9,0x1,0x0 ; rlcf 0xea,0x1,0x0 ; movlw 0xc ; addwf 0xe9,0x1,0x0
+842E fn_842e    size=  16 callers=['fn_8004', 'fn_8022']
+      callees=[]
+      ram=['c18_tmp2', 'c18_tmp3']
+      head: movlw 0xfc ; movf 0xdb,0x0,0x0 ; movwf 0x16,0x0 ; clrf 0x17,0x0 ; movwf 0xe6,0x0
+845C fn_845c    size=  12 callers=['shell_cmd_get_wu', 'fn_80a2']
+      callees=['fn_8056']
+      ram=['c18_tmp4']
+      head: rcall 0x8056 ; movwf 0x18,0x0 ; movlw 0x5 ; subwf 0xe1,0x1,0x0 ; movf 0x18,0x0,0x0
+8468 fn_8468    size=  14 callers=['serial_init', 'fn_7f14']
+      callees=[]
+      ram=['c18_tmp0', 'c18_tmp1']
+      head: movwf 0x14,0x0 ; clrf 0x15,0x0 ; movlw 0x7 ; subwf 0x14,0x0,0x0 ; movlw 0x0
+848E fn_848e    size=  10 callers=['shell_dispatch_part2', 'fn_8160', 'fn_830e']
+      callees=['fn_8382', 'shell_print_ok']
+      head: movwf 0xe6,0x0 ; clrf 0xe6,0x0 ; rcall 0x8382 ; goto 0x82f2
+8498 fn_8498    size=  12 callers=['shell_dispatch_part2']
+      callees=['adc_read', 'fn_8388', 'fn_8382']
+      head: call 0xc48a,0x0 ; movf 0xe5,0x1,0x0 ; rcall 0x8388 ; goto 0x8382
+84A4 fn_84a4    size=  12 callers=['shell_dispatch_part2', 'fn_830e', 'fn_832a']
+      callees=['fn_8382', 'fn_83cc']
+      head: movf 0x9,0x0,0x1 ; movwf 0xe6,0x0 ; clrf 0xe6,0x0 ; rcall 0x8382 ; goto 0x83cc
+84B0 fn_84b0    size=   8 callers=['shell_dispatch_part2', 'shell_error_reply']
+      callees=['fn_837c']
+      head: rcall 0x837c ; movlw 0x4 ; movwf 0xe6,0x0 ; return 0x0
+84B8 fn_84b8    size=   6 callers=['shell_dispatch_part2', 'fn_8160']
+      callees=['ser_push_tmp_ptr', 'fn_8382']
+      head: rcall 0x83c2 ; goto 0x8382
+84C6 fn_84c6    size=   6 callers=['serial_create_task', 'fn_7f88', 'fn_7fb0', 'fn_7fd6', 'fn_80d8', 'fn_83cc']
+      callees=['fn_7f7a']
+      head: rcall 0x7f7a ; movf 0xe5,0x1,0x0 ; return 0x0
+84DA fn_84da    size=   8 callers=['shell_dispatch_part2']
+      callees=['fn_837c']
+      head: rcall 0x837c ; movlw 0x3 ; movwf 0xe6,0x0 ; return 0x0
+84E2 fn_84e2    size=   8 callers=['fn_8022', 'shell_print_ok', 'fn_837c']
+      callees=['fn_7f88']
+      head: rcall 0x7f88 ; movf 0xe5,0x1,0x0 ; movf 0xe5,0x1,0x0 ; return 0x0
+8554 fn_8554    size=   8 callers=['ui_to_mod_get_lcd_text_width_4c54']
+      callees=['txt_to_txt_get_c18_tmp0_9964', 'mod_set_lcd_text_flag_ca68', 'txt_stack_adjust_9aa8']
+      head: rcall 0x8c18 ; call 0xd15e,0x0 ; bra 0x8c26
+8BB4 fn_8bb4    size=  20 callers=['menu_language_on_enter', 'shell_cmd_set_language']
+      callees=['txt_frame_access_99e2', 'fn_8bc8']
+      ram=['c18_tmp0']
+      head: rcall 0x8cba ; movff 0xfdb,0x14 ; movlw 0xff ; movwf 0xe7,0x0 ; xorwf 0x14,0x0,0x0
+8BC8 fn_8bc8    size=  28 callers=['fn_8bb4']
+      callees=['fn_8be4']
+      ram=['c18_tmp0', 'c18_tmp1']
+      head: movf 0xe7,0x0,0x0 ; bsf 0xd8,0x0,0x0 ; subfwb 0x14,0x0,0x0 ; bc 0x8bea ; movlw 0xfe
+8BE4 fn_8be4    size=  52 callers=['fn_8bc8']
+      callees=['param_write', 'txt_c18_epilogue_9972']
+      ram=['c18_tmp1', 'cfg_systemconfig2']
+      head: movf 0xe7,0x0,0x0 ; subwf 0x15,0x0,0x0 ; bnc 0x8bee ; movlw 0x81 ; bra 0x8c16
+8D06 fn_8d06    size=  10 callers=['txt_set_ui_hold_counter_98fc', 'txt_set_ui_hold_counter_9914', 'txt_to_lcd_printf_9936']
+      callees=[]
+      head: movwf 0xe,0x1 ; movlw 0xff ; addwfc 0xda,0x0,0x0 ; movwf 0xf,0x1 ; return 0x0
+900C fn_900c    size=  34 callers=['fn_2276']
+      callees=['fn_90ce']
+      head: bz 0x8fce ; bz 0x8fd0 ; bz 0x8fd2 ; bz 0x8fd4 ; bz 0x8fd6
+9090 fn_9090    size=   2 callers=['fn_90ce']
+      callees=[]
+      head: nop 
+9092 fn_9092    size=  14 callers=['fn_90ce']
+      callees=[]
+      ram=['math_res1', 'c18_tmp11']
+      head: nop  ; xorwf 0x7,0x0,0x0 ; addwfc 0x10,0x1,0x1 ; addwf 0x24,0x0,0x0 ; iorwf 0x23,0x0,0x0
+90CE fn_90ce    size=   8 callers=['fn_900c']
+      callees=['fn_9090', 'fn_9092']
+      head: rcall 0x908e ; rcall 0x9090 ; rcall 0x9092 ; bra 0x9884
+9D7A fn_9d7a    size=  10 callers=['OSSignalSem', 'os_calc_array_ptr_a0e2', 'os_remove_from_queues']
+      callees=[]
+      ram=['c18_tmp0']
+      head: movf 0xdf,0x0,0x0 ; movwf 0x14,0x0 ; movlw 0x2 ; subwf 0xe1,0x0,0x0 ; return 0x0
+9DF0 fn_9df0    size=   8 callers=['OSSignalSem', 'os_calc_array_ptr_a0e2', 'os_remove_from_queues']
+      callees=['os_c18_prologue_a16e']
+      head: rcall 0x9cca ; movlw 0x2 ; addwf 0xe1,0x1,0x0 ; return 0x0
+A014 fn_a014    size=  42 callers=['task_second__b174']
+      callees=['system_enter_sleep', 'task_second__b236']
+      ram=['sleep_countdown']
+      head: movf 0xe7,0x0,0x0 ; bsf 0xd8,0x0,0x0 ; subfwb 0xeb,0x0,0x1 ; bc 0xa028 ; decf 0xee,0x1,0x1
+A2E2 fn_a2e2    size=   4 callers=['fn_c2fc']
+      callees=[]
+      head: goto 0x7eb0
+A362 fn_a362    size=  16 callers=['restore_factory_apply']
+      callees=['fn_a5ca', 'fn_a5c6']
+      head: rcall 0xa5ca ; bnz 0xa36a ; movlw 0x0 ; bra 0xa36c ; movlw 0x1
+A378 fn_a378    size=   6 callers=['keypad_scan', 'task_heating', 'task_uv_lamp', 'task_cooling', 'compressor_start', 'compressor_stop']
+      callees=[]
+      head: movlb 0x2 ; movf 0xbb,0x0,0x1 ; return 0x0
+A39A fn_a39a    size=  36 callers=['ser_to_fmt_byte_7a08']
+      callees=['mod_c18_prologue_b5e8', 'fn_a3c6']
+      ram=['c18_tmp2', 'c18_tmp3']
+      head: rcall 0xa630 ; movlw 0x3 ; addwf 0xe1,0x1,0x0 ; movlw 0x1 ; clrf 0xdb,0x0
+A3BE fn_a3be    size=   8 callers=['fn_a3c6']
+      callees=[]
+      ram=['c18_tmp3', 'c18_tmp2']
+      head: movff 0x17,0xffa ; movf 0x16,0x0,0x0 ; movwf 0xf9,0x0
+A3C6 fn_a3c6    size= 120 callers=['fn_a39a']
+      callees=['fn_a3be', '__divs16', 'mod_c18_epilogue_b60a']
+      ram=['c18_tmp0', 'c18_tmp1', 'c18_tmp4', 'c18_tmp5', 'c18_tmp2', 'c18_tmp3', 'math_barg_lo', 'math_barg_hi', 'math_aarg_lo', 'math_aarg_hi']
+      head: rcall 0xa3be ; movwf 0x14,0x0 ; clrf 0x15,0x0 ; btfsc 0x14,0x7,0x0 ; setf 0x15,0x0
+A43E fn_a43e    size=   8 callers=['shell_dispatch_part2']
+      callees=['ser_to_fmt_byte_7a08']
+      head: movlw 0x8a ; movwf 0xe6,0x0 ; movlw 0xa4 ; bra 0xa5fa
+A446 fn_a446    size=   8 callers=['shell_dispatch_part2']
+      callees=['ser_to_fmt_byte_7a08']
+      head: movlw 0x92 ; movwf 0xe6,0x0 ; movlw 0xa4 ; bra 0xa5fa
+A44E fn_a44e    size=   8 callers=['shell_dispatch_part2']
+      callees=['ser_to_fmt_byte_7a08']
+      head: movlw 0x90 ; movwf 0xe6,0x0 ; movlw 0xa3 ; bra 0xa5fa
+A4DA fn_a4da    size=   2 callers=['main', 'fn_a4f8']
+      callees=[]
+      head: return 0x0
+A4DC fn_a4dc    size=   2 callers=['main', 'fn_a512']
+      callees=[]
+      head: return 0x0
+A4DE fn_a4de    size=   2 callers=['main']
+      callees=[]
+      head: return 0x0
+A4F8 fn_a4f8    size=  26 callers=[]
+      callees=['fn_a624', 'fn_a4da', 'mod_c18_epilogue_b60a']
+      ram=['cfg_systemconfig6']
+      head: rcall 0xa624 ; movlb 0xe ; movf 0xdf,0x0,0x1 ; andlw 0x1 ; bz 0xa506
+A512 fn_a512    size=  30 callers=['menu_energy_saving_mode_on_enter', 'fn_0500']
+      callees=['fn_a5ca', 'fn_a624', 'fn_a4dc', 'mod_c18_epilogue_b60a']
+      ram=['cfg_systemconfig2']
+      head: rcall 0xa5ca ; bnz 0xa51a ; movlw 0x0 ; bra 0xa51c ; movlw 0x1
+A530 fn_a530    size=  78 callers=['fn_38de', 'shell_cmd_get_wu']
+      callees=['fn_a612', '__mul32', 'fn_f580']
+      ram=['c18_tmp0', 'c18_tmp1', 'c18_tmp2', 'c18_tmp3', 'math_res0', 'math_res1', 'math_aarg_lo', 'math_aarg_hi', 'math_aarg_b3', 'math_barg_b0']
+      head: movlw 0x26 ; rcall 0xa612 ; movwf 0x14,0x0 ; clrf 0x15,0x0 ; clrf 0x16,0x0
+A57E fn_a57e    size=  18 callers=['fn_1780_on_enter', 'ui_init__4286', 'shell_cmd_set_shipping_mode']
+      callees=['fn_a5ca', 'fn_a5c6']
+      ram=['cfg_systemconfig4']
+      head: rcall 0xa5ca ; movlb 0xe ; bcf 0xdd,0x0,0x1 ; btfsc 0xe8,0x0,0x0 ; bsf 0xdd,0x0,0x1
+A590 fn_a590    size=  18 callers=['shell_cmd_set_production_mode', 'main']
+      callees=['fn_a5ca', 'fn_a5c6']
+      ram=['cfg_systemconfig3']
+      head: rcall 0xa5ca ; movlb 0xe ; bcf 0xdc,0x1,0x1 ; btfsc 0xe8,0x0,0x0 ; bsf 0xdc,0x1,0x1
+A5A2 fn_a5a2    size=  18 callers=['ui_push_args_24_17_01_ui_to_screen_fill_cold_tank_1714']
+      callees=['fn_a5ca', 'fn_a5c6']
+      head: rcall 0xa5ca ; movlb 0xe ; bcf 0xe0,0x0,0x1 ; btfsc 0xe8,0x0,0x0 ; bsf 0xe0,0x0,0x1
+A5C6 fn_a5c6    size=   4 callers=['fn_a362', 'fn_a57e', 'fn_a590', 'fn_a5a2']
+      callees=['fn_a624', 'mod_c18_epilogue_b60a']
+      head: rcall 0xa624 ; bra 0xa61c
+A5CA fn_a5ca    size=   8 callers=['fn_a362', 'fn_a512', 'fn_a57e', 'fn_a590', 'fn_a5a2']
+      callees=['mod_c18_prologue_b5e8']
+      head: rcall 0xa630 ; movlw 0xfe ; movf 0xdb,0x0,0x0 ; return 0x0
+A612 fn_a612    size=  10 callers=['system_wake', 'child_protect_is_active', 'fn_a530']
+      callees=['eeprom_read_param']
+      head: movwf 0xe6,0x0 ; call 0xdce4,0x0 ; movf 0xe5,0x1,0x0 ; return 0x0
+A624 fn_a624    size=  12 callers=['fn_a4f8', 'fn_a512', 'fn_a5c6']
+      callees=['param_write']
+      head: movwf 0xe6,0x0 ; call 0xdc6a,0x0 ; movf 0xe5,0x1,0x0 ; movf 0xe5,0x1,0x0 ; return 0x0
+A73E fn_a73e    size=   4 callers=['task_heating__c762']
+      callees=['fn_a99c', 'task_heating']
+      head: rcall 0xa99c ; bra 0xa63a
+A742 fn_a742    size=  80 callers=['task_heating__c762']
+      callees=['fn_ad8a', 'fn_ada6', 'heating_read_param_tmp', 'heater_off', 'fn_adf2', 'fn_add0', 'fn_a792']
+      ram=['hot_temp_top', 'heating_fault']
+      head: rcall 0xad8a ; movlw 0x4 ; addwf 0xe1,0x1,0x0 ; movff 0x270,0xfe6 ; rcall 0xada6
+A792 fn_a792    size=  64 callers=['fn_a742']
+      callees=['fn_b84c', 'fn_adf2', 'fn_b852', 'fn_a85a', 'fn_a808', 'heating_read_param', 'fn_a7d2']
+      ram=['heating_flags', 'hot_temp_top']
+      head: movf 0xe7,0x0,0x0 ; subwf 0x6f,0x0,0x1 ; bc 0xa79c ; call 0xb84c,0x0 ; movlw 0x14
+A7D2 fn_a7d2    size=  36 callers=['fn_a792']
+      callees=['fn_b852', 'fn_a85a', 'fn_ade4', 'fn_a7f6']
+      head: movf 0xe7,0x0,0x0 ; subwf 0x70,0x0,0x1 ; bnc 0xa7e2 ; call 0xb852,0x0 ; iorlw 0x0
+A7F6 fn_a7f6    size=  18 callers=['fn_a7d2']
+      callees=['fn_ade4']
+      head: movf 0xe7,0x0,0x0 ; subwf 0x70,0x0,0x1 ; bnc 0xa802 ; rcall 0xade4 ; bnz 0xa85e
+A808 fn_a808    size=  20 callers=['fn_a792']
+      callees=['system_get_mode', 'mod_get_hot_temp_top_ca00', 'fn_a81c']
+      head: call 0xa2ea,0x0 ; sublw 0x1 ; bz 0xa832 ; movlw 0xa ; rcall 0xad9e
+A81C fn_a81c    size=  62 callers=['fn_a808']
+      callees=['fn_b852', 'fn_a85a', 'fn_ade4', 'heating_read_param', 'fn_b84c']
+      ram=['hot_temp_top']
+      head: movf 0xe7,0x0,0x0 ; subwf 0x6f,0x0,0x1 ; bnc 0xa82c ; call 0xb852,0x0 ; iorlw 0x0
+A85A fn_a85a    size=  34 callers=['fn_a792', 'fn_a7d2', 'fn_a81c']
+      callees=['dispense_hot_allow', 'fn_aa9e', 'fn_adf2', 'mod_get_hot_temp_top_ca00', 'task_heating__c808']
+      head: call 0xb844,0x0 ; rcall 0xaa9e ; movlw 0x15 ; rcall 0xadf2 ; movf 0xdb,0x0,0x0
+A8E4 fn_a8e4    size=  26 callers=['task_heating__c856']
+      callees=['fn_add0', 'fn_a8fe']
+      head: movf 0xe7,0x0,0x0 ; subwf 0x70,0x0,0x1 ; bc 0xa8ee ; movlw 0x0 ; bra 0xa8f0
+A8FE fn_a8fe    size=  22 callers=['fn_a8e4']
+      callees=['task_heating__c86a']
+      head: movf 0xe7,0x0,0x0 ; subwf 0x6f,0x0,0x1 ; bnc 0xa91a ; movlw 0x2 ; movf 0xdb,0x0,0x0
+A99C fn_a99c    size=  62 callers=['fn_a73e']
+      callees=['fn_ad8a', 'fn_aa9e', 'fn_ad3a', 'fn_ab0a', 'dispense_hot_is_active', 'dispense_stop_all', 'fn_ad14', 'fn_adf8', 'fn_a9da']
+      ram=['heating_fault', 'heating_flags']
+      head: rcall 0xad8a ; movf 0xe6,0x1,0x0 ; movlb 0x2 ; movf 0x75,0x0,0x1 ; bnz 0xa9a8
+A9DA fn_a9da    size=  50 callers=['fn_a99c']
+      callees=['fn_ab0a', 'heater_off', 'fn_ab14', 'fn_ad2c', 'fn_adf8', 'fn_aa0c']
+      ram=['cfg_systemconfig2', 'heating_flags']
+      head: movf 0xe7,0x0,0x0 ; subwf 0x6f,0x0,0x1 ; bnc 0xa9e4 ; rcall 0xab0a ; bra 0xaa14
+AA0C fn_aa0c    size=  12 callers=['fn_a9da']
+      callees=['fn_ad7e', 'fn_ad76']
+      head: movf 0xe7,0x0,0x0 ; subwf 0x6f,0x0,0x1 ; bc 0xaa14 ; rcall 0xad7e ; movf 0xe5,0x1,0x0
+AA18 fn_aa18    size= 134 callers=['fn_ada6']
+      callees=['fn_ad8a', 'heater_set_fault', 'fn_ad76']
+      ram=['heating_fault', 'fault_code']
+      head: rcall 0xad8a ; movlw 0x8d ; movlb 0x2 ; subwf 0x74,0x0,0x1 ; bz 0xaa2e
+AA9E fn_aa9e    size=  18 callers=['fn_a85a', 'fn_a99c']
+      callees=['mod_get_hot_temp_top_ca00', 'fn_aab0']
+      ram=['heater_power_level']
+      head: movlb 0x2 ; movf 0x79,0x0,0x1 ; bz 0xaacc ; movlw 0x46 ; rcall 0xad9e
+AAB0 fn_aab0    size=  40 callers=['fn_aa9e']
+      callees=['mod_get_hot_temp_top_ca00', 'fn_aad8']
+      ram=['heating_flags']
+      head: movf 0xe7,0x0,0x0 ; subwf 0x6f,0x0,0x1 ; bnc 0xaacc ; movlb 0x2 ; movf 0x9d,0x0,0x1
+AAD8 fn_aad8    size=  44 callers=['fn_aab0']
+      callees=['stat_counter_save']
+      ram=['heating_flags']
+      head: movf 0xe7,0x0,0x0 ; subwf 0x6f,0x0,0x1 ; bnc 0xab02 ; movlb 0x2 ; movf 0x9d,0x0,0x1
+AB04 fn_ab04    size=   6 callers=['task_heating']
+      callees=['fn_ad76']
+      head: movff 0xfd9,0xfe6 ; bra 0xad76
+AB0A fn_ab0a    size=  10 callers=['task_heating', 'task_heating__c86a', 'fn_a99c', 'fn_a9da']
+      callees=['heating_cancel_extra_hot', 'heater_off']
+      ram=['heating_flags']
+      head: rcall 0xac54 ; movlb 0x2 ; bcf 0x9d,0x2,0x1 ; goto 0xea3e
+AB14 fn_ab14    size=  38 callers=['task_heating__c86a', 'fn_a9da']
+      callees=['fn_ad7e']
+      ram=['cfg_systemconfig6', 'heating_flags', 'heater_power_level']
+      head: movlb 0x2 ; movlw 0xa ; movwf 0x77,0x1 ; movlb 0xe ; btfsc 0xdf,0x0,0x1
+AB3A fn_ab3a    size=  32 callers=['task_dispense', 'fn_b712']
+      callees=['fn_ad8a', 'fn_e9c0', 'heater_off', 'fn_ad76']
+      ram=['cfg_systemconfig6']
+      head: rcall 0xad8a ; movlb 0xe ; btfss 0xdf,0x0,0x1 ; bra 0xab58 ; movlw 0xfe
+AB5A fn_ab5a    size=  16 callers=['fn_b712']
+      callees=['fn_ad8a', 'fn_ab6a', 'fn_b852']
+      ram=['cfg_systemconfig6']
+      head: rcall 0xad8a ; movf 0xe6,0x1,0x0 ; movlb 0xe ; btfsc 0xdf,0x0,0x1 ; bra 0xab6a
+AB6A fn_ab6a    size=  18 callers=['fn_ab5a']
+      callees=['dispense_hot_block', 'fn_ab7c']
+      ram=['cfg_systemconfig4']
+      head: call 0x4c60,0x0 ; iorlw 0x0 ; bnz 0xab78 ; movlb 0xe ; btfss 0xdd,0x0,0x1
+AB7C fn_ab7c    size=  32 callers=['fn_ab6a']
+      callees=['heating_read_param', 'fn_adf8', 'fn_ab9c']
+      ram=['heating_flags']
+      head: movlb 0x2 ; movf 0x9d,0x0,0x1 ; andlw 0x20 ; bz 0xab90 ; movf 0x9d,0x0,0x1
+AB9C fn_ab9c    size=  24 callers=['fn_ab7c']
+      callees=['cfg_application_b', 'fn_ad76']
+      head: movf 0xe7,0x0,0x0 ; subwf 0x6f,0x0,0x1 ; bc 0xabae ; movlb 0xe ; rcall 0xad66
+ABF8 fn_abf8    size=   4 callers=['ui_refresh_screen__408a', 'mod_to_hot_temp_read_top_c932']
+      callees=['hot_temp_read_top']
+      head: goto 0xa48a
+AC4C fn_ac4c    size=   8 callers=['fn_314e', 'fn_40ae']
+      callees=[]
+      ram=['heating_flags']
+      head: movlb 0x2 ; movf 0x9d,0x0,0x1 ; andlw 0x1 ; return 0x0
+AC5C fn_ac5c    size=  12 callers=['task_second']
+      callees=[]
+      ram=['heating_flags']
+      head: movlb 0x2 ; btfss 0x9d,0x1,0x1 ; bra 0xac66 ; movlb 0x2 ; incf 0x71,0x1,0x1
+ACBE fn_acbe    size=   8 callers=['heater_off']
+      callees=[]
+      ram=['heating_flags']
+      head: movlb 0x2 ; btfsc 0x9d,0x5,0x1 ; bcf 0x9d,0x5,0x1 ; return 0x0
+ACC6 fn_acc6    size=   8 callers=['fn_b712']
+      callees=[]
+      ram=['heating_flags']
+      head: movlb 0x2 ; btfss 0x9d,0x4,0x1 ; bsf 0x9d,0x4,0x1 ; return 0x0
+ACCE fn_acce    size=   8 callers=['heater_off']
+      callees=[]
+      ram=['heating_flags']
+      head: movlb 0x2 ; btfsc 0x9d,0x4,0x1 ; bcf 0x9d,0x4,0x1 ; return 0x0
+ACD6 fn_acd6    size=  14 callers=['fn_314e', 'ui_param_tboil_4de4', 'fn_ad14']
+      callees=['fn_ace4', 'heating_read_param']
+      ram=['cfg_systemconfig6']
+      head: movlb 0xe ; btfss 0xdf,0x0,0x1 ; bra 0xace4 ; movlw 0x15 ; rcall 0xad5c
+ACE4 fn_ace4    size=   8 callers=['fn_acd6']
+      callees=['heating_read_param']
+      head: movlw 0x15 ; rcall 0xad5c ; addlw 0xff ; return 0x0
+AD00 fn_ad00    size=  20 callers=['fn_ad14', 'fn_ad2c']
+      callees=[]
+      ram=['cfg_systemconfig6', 'heating_flags']
+      head: movlb 0xe ; movf 0xdf,0x0,0x1 ; andlw 0x1 ; bz 0xad10 ; movlb 0x2
+AD14 fn_ad14    size=  24 callers=['task_heating__c81c', 'fn_a99c', 'fn_ad2c']
+      callees=['fn_ad00', 'fn_acd6', 'ui_param_tboil_4de4']
+      ram=['heating_flags']
+      head: rcall 0xad00 ; iorlw 0x0 ; bz 0xad1c ; retlw 0x3c ; movlb 0x2
+AD2C fn_ad2c    size=  14 callers=['fn_a9da']
+      callees=['fn_ad00', 'fn_ad14']
+      head: rcall 0xad00 ; iorlw 0x0 ; bz 0xad34 ; retlw 0x28 ; rcall 0xad14
+AD3A fn_ad3a    size=  22 callers=['fn_373a', 'fn_a99c']
+      callees=['fn_ad50']
+      head: movlw 0xff ; movlb 0x2 ; subwf 0x70,0x0,0x1 ; bz 0xad58 ; movlw 0x0
+AD50 fn_ad50    size=  12 callers=['fn_ad3a']
+      callees=[]
+      head: movf 0xe7,0x0,0x0 ; bsf 0xd8,0x0,0x0 ; subfwb 0x70,0x0,0x1 ; bnc 0xad5a ; retlw 0x0
+AD76 fn_ad76    size=   8 callers=['task_heating__c8d0', 'fn_aa0c', 'fn_aa18', 'fn_ab04', 'fn_ab3a', 'fn_ab9c']
+      callees=[]
+      head: movf 0xe5,0x1,0x0 ; movff 0xfe7,0xfd9 ; return 0x0
+AD7E fn_ad7e    size=  12 callers=['task_heating__c8ae', 'task_heating__c8d0', 'fn_aa0c', 'fn_ab14']
+      callees=['fn_e9c0']
+      head: movff 0x277,0xfe6 ; call 0xe9c0,0x0 ; movf 0xe5,0x1,0x0 ; return 0x0
+AD8A fn_ad8a    size=  10 callers=['fn_a742', 'fn_a99c', 'fn_aa18', 'fn_ab3a', 'fn_ab5a']
+      callees=[]
+      head: movff 0xfd9,0xfe6 ; movff 0xfe1,0xfd9 ; return 0x0
+AD94 fn_ad94    size=  10 callers=['task_heating__c81c', 'fn_adf2']
+      callees=[]
+      head: movwf 0xe7,0x0 ; movlw 0x1 ; movff 0xfe7,0xfdb ; return 0x0
+ADA6 fn_ada6    size=   8 callers=['task_heating', 'fn_a742']
+      callees=['fn_aa18']
+      head: rcall 0xaa18 ; movf 0xe5,0x1,0x0 ; iorlw 0x0 ; return 0x0
+ADAE fn_adae    size=  10 callers=['heating_read_param_tmp']
+      callees=[]
+      head: movwf 0xe7,0x0 ; movlw 0x3 ; movff 0xfe7,0xfdb ; return 0x0
+ADB8 fn_adb8    size=  14 callers=['task_heating__c86a', 'task_heating__c8ae']
+      callees=[]
+      head: movff 0xfdb,0xfe6 ; movlw 0x3 ; movf 0xdb,0x0,0x0 ; movf 0xe5,0x1,0x0 ; subwf 0xe7,0x0,0x0
+ADD0 fn_add0    size=  10 callers=['fn_a742', 'task_heating__c81c', 'fn_a8e4']
+      callees=[]
+      head: movlw 0x1 ; movf 0xdb,0x0,0x0 ; movwf 0xe7,0x0 ; xorwf 0x6f,0x0,0x1 ; return 0x0
+ADE4 fn_ade4    size=   8 callers=['fn_a7d2', 'fn_a7f6', 'fn_a81c']
+      callees=['fn_b852']
+      head: call 0xb852,0x0 ; sublw 0x1 ; return 0x0
+ADF2 fn_adf2    size=   6 callers=['fn_a742', 'fn_a792', 'fn_a85a', 'task_heating__c86a']
+      callees=['heating_read_param', 'fn_ad94']
+      head: rcall 0xad5c ; goto 0xad94
+ADF8 fn_adf8    size=   8 callers=['fn_a99c', 'fn_a9da', 'fn_ab7c']
+      callees=['mod_get_hot_temp_top_ca00']
+      head: movwf 0xdf,0x0 ; movf 0xdf,0x0,0x0 ; goto 0xad9e
+AF00 fn_af00    size= 256 callers=['fn_40ae']
+      callees=['mod_c18_prologue_a8c8', 'mod_get_c18_tmp0_aa44', '__divs16', 'mod_frag_aa4e', 'mod_div_helper_a90e', 'mod_div_helper_a988', 'mod_frag_a982', 'mod_shift_multibyte_fc24', 'ser_ptr_add_7928', 'fn_b476']
+      strings=['||ll||']
+      ram=['cfg_systemconfig3', 'math_barg_lo', 'math_barg_hi', 'math_aarg_lo', 'math_aarg_hi', 'c18_tmp0', 'c18_tmp1', 'math_rem_hi', 'c18_tmp4']
+      head: rcall 0xb426 ; movlb 0xe ; btfsc 0xdc,0x2,0x1 ; bra 0xaf38 ; movlw 0xfe
+B000 fn_b000    size=  38 callers=['serial_create_task']
+      callees=['mod_callw_mod_set_lcd_delay_counter_a940', 'mod_callw_fncfc6_a9c2', 'mod_get_cfg_systemconfig3_aa02', 'mod_c18_epilogue_a902']
+      head: movlw 0xc ; rcall 0xb3f2 ; movlw 0xfd ; movf 0xdb,0x0,0x0 ; addlw 0x34
+B384 fn_b384    size=   6 callers=['clock_draw__a348', 'fn_af00']
+      callees=['ser_ptr_add_7928', 'fn_b476']
+      head: rcall 0xb4bc ; goto 0xb476
+B3A8 fn_b3a8    size=  22 callers=['fn_b512', 'mod_to_fmt_byte_a8ea']
+      callees=['fmt_byte', 'mod_get_lcd_text_width_ca24']
+      head: call 0xc8ae,0x0 ; movf 0xe5,0x1,0x0 ; movf 0xe5,0x1,0x0 ; movf 0xe5,0x1,0x0 ; movff 0xfdf,0xfe6
+B476 fn_b476    size=  22 callers=['fn_af00', 'fn_b384']
+      callees=['mod_get_TBLPTRL_a9e2', 'mod_callw_lcd_write_data_a9f6']
+      ram=['c18_tmp2', 'c18_tmp0', 'c18_tmp3', 'c18_tmp1']
+      head: movf 0xfc,0x0,0x1 ; mullw 0xe ; movf 0x16,0x0,0x0 ; addwf 0xf3,0x0,0x0 ; movwf 0x14,0x0
+B512 fn_b512    size=  10 callers=['clock_draw_text_style']
+      callees=['mod_stack_adjust_a8da', 'fn_b3a8']
+      head: rcall 0xb398 ; movff 0xfe,0xfe6 ; goto 0xb3a8
+B712 fn_b712    size= 182 callers=['task_dispense']
+      callees=['dispense_hot_block', 'fn_ab5a', 'dispense_cold_cup', 'fn_acc6', 'mod_to_dispense_read_param_afe2', 'fn_fc74', 'dispense_delay', 'OS_Yield', 'inlet_valve_open', 'fn_ab3a']
+      ram=['dispense_active', 'dispense_request', 'hot_dispense_timer', 'inlet_valve_fault', 'cold_valve_fault', 'hot_valve_fault']
+      head: movlb 0x2 ; decf 0xb9,0x0,0x1 ; bnz 0xb71a ; clrf 0xb9,0x1 ; movlb 0x1
+B7F8 fn_b7f8    size=  18 callers=['main']
+      callees=['OSStopTask']
+      head: movlw 0x74 ; movwf 0xe6,0x0 ; movlw 0x0 ; movwf 0xe6,0x0 ; call 0x9bc8,0x0
+B81A fn_b81a    size=   8 callers=['ui_to_screen_tank_filling_16d2__16da']
+      callees=[]
+      ram=['dispense_request']
+      head: movlb 0x1 ; bsf 0xd4,0x5,0x1 ; bcf 0xd4,0x3,0x1 ; retlw 0x0
+B84C fn_b84c    size=   6 callers=['fn_a792', 'fn_a81c']
+      callees=[]
+      ram=['hot_dispense_allowed']
+      head: movlb 0x1 ; clrf 0xd6,0x1 ; return 0x0
+B852 fn_b852    size=   6 callers=['ui_on_key_press__2f4c', 'ui_on_key_release', 'fn_a792', 'fn_a7d2', 'fn_a81c', 'fn_ab5a']
+      callees=[]
+      ram=['hot_dispense_allowed']
+      head: movlb 0x1 ; movf 0xd6,0x0,0x1 ; return 0x0
+B880 fn_b880    size=   4 callers=['fn_314e']
+      callees=['portion_calc_cold_cup', 'portion_start_cold']
+      head: rcall 0xb874 ; bra 0xbbcc
+BAAC fn_baac    size=   6 callers=['task_heating']
+      callees=[]
+      head: movlb 0x2 ; movf 0xb9,0x0,0x1 ; return 0x0
+BB12 fn_bb12    size=   4 callers=['fn_314e']
+      callees=['portion_calc_jug', 'portion_start_cold']
+      head: rcall 0xbb02 ; bra 0xbbcc
+BBC8 fn_bbc8    size=   4 callers=['task_dispense']
+      callees=['fn_bc12']
+      head: movwf 0xe6,0x0 ; bra 0xbc12
+BBD8 fn_bbd8    size=   8 callers=['dispense_warm_cup']
+      callees=['dispense_read_param']
+      head: rcall 0xbc1e ; movlb 0x1 ; movwf 0xea,0x1 ; return 0x0
+BC12 fn_bc12    size=  12 callers=['dispense_delay', 'fn_bbc8']
+      callees=['OSDelay']
+      head: call 0x9b4a,0x0 ; movf 0xe5,0x1,0x0 ; movf 0xe5,0x1,0x0 ; movlb 0x0 ; return 0x0
+C2FC fn_c2fc    size=  90 callers=['isr_high']
+      callees=['fn_a2e2']
+      head: bcf 0x8a,0x3,0x0 ; bcf 0x52,0x7,0x1 ; rlncf 0x52,0x1,0x1 ; bra 0xc308 ; bcf 0x8a,0x3,0x0
+C404 fn_c404    size=  82 callers=['isr_low']
+      callees=[]
+      head: movf 0xe5,0x1,0x0 ; lfsr 0x0,0x21 ; movlw 0xe ; decf 0xe8,0x0,0x0 ; bnc 0xc416
+C688 fn_c688    size=  84 callers=['fn_473c']
+      callees=['mod_c18_prologue_c116', 'fn_c77c', '__mul32', '__divu32', 'mod_c18_epilogue_c138']
+      ram=['math_res0', 'math_res1', 'math_aarg_lo', 'math_aarg_hi', 'math_tmp2', 'math_tmp3', 'math_rem_lo', 'math_rem_hi']
+      head: rcall 0xc78a ; bcf 0xca,0x2,0x0 ; movlw 0xfc ; movff 0xfdb,0x252 ; movlw 0xfd
+C706 fn_c706    size=  56 callers=['beep_and_halt']
+      callees=['lcd_delay']
+      head: movff 0xfd9,0xfe6 ; movff 0xfe1,0xfd9 ; movf 0xd9,0x0,0x0 ; addlw 0xfd ; movwf 0xe9,0x0
+C73E fn_c73e    size=   6 callers=['beep_and_halt']
+      callees=['mod_c18_epilogue_c138']
+      head: movff 0xfd9,0xfe6 ; bra 0xc774
+C77C fn_c77c    size=  14 callers=['fn_c688']
+      callees=[]
+      ram=['math_aarg_b3', 'math_barg_b0', 'math_barg_lo', 'math_barg_hi']
+      head: movlw 0xe8 ; movwf 0xb,0x0 ; movlw 0x3 ; movwf 0xc,0x0 ; clrf 0xd,0x0
+CEFE fn_cefe    size=  18 callers=['main']
+      callees=['OSStopTask']
+      head: movlw 0x7a ; movwf 0xe6,0x0 ; movlw 0x0 ; movwf 0xe6,0x0 ; call 0x9bc8,0x0
+CFB0 fn_cfb0    size=  18 callers=['task_uv_lamp']
+      callees=['dispense_cold_is_active', 'dispense_stop_all_c', 'cold_valve_close']
+      head: call 0xb860,0x0 ; sublw 0x1 ; bnz 0xcfc0 ; call 0xb83c,0x0 ; call 0xfb56,0x0
+CFC2 fn_cfc2    size=   6 callers=['task_uv_lamp']
+      callees=[]
+      head: movlb 0x2 ; movf 0x11,0x0,0x1 ; return 0x0
+CFC8 fn_cfc8    size=  16 callers=['ui_refresh_screen__3d80', 'ui_refresh_screen__3dac', 'ui_refresh_screen__3e1a', 'task_dispense']
+      callees=[]
+      head: movlb 0x2 ; decf 0x12,0x0,0x1 ; bnz 0xcfd4 ; movf 0x17,0x0,0x1 ; sublw 0x5
+CFD8 fn_cfd8    size=  16 callers=['task_uv_lamp', 'fn_ec9e']
+      callees=[]
+      ram=['uv_alarm_code']
+      head: movlb 0x2 ; clrf 0xa7,0x1 ; movlb 0x2 ; clrf 0x12,0x1 ; clrf 0x13,0x1
+CFE8 fn_cfe8    size=  60 callers=['task_tick_10ms']
+      callees=[]
+      ram=['uv_on_time']
+      head: movff 0xfd9,0xfe6 ; movff 0xfe1,0xfd9 ; movf 0xe6,0x1,0x0 ; movf 0x88,0x0,0x0 ; andlw 0x2
+D396 fn_d396    size=  32 callers=['fn_4e20']
+      callees=['mod_c18_prologue_cdd2', 'mod_set_lcd_text_flag_ca68', 'mod_c18_epilogue_cd24']
+      strings=['ON  ', 'OFF ']
+      head: rcall 0xd4ec ; movlw 0xfe ; movf 0xdb,0x0,0x0 ; bz 0xd3a6 ; movlw 0x70
+D41C fn_d41c    size=  30 callers=['mod_get_lcd_text_width_ca24', 'mod_get_lcd_text_width_ca3a']
+      callees=['fn_d4b0']
+      ram=['c18_tmp0', 'c18_tmp1']
+      head: andlw 0xf ; movwf 0xdf,0x0 ; movlw 0xfe ; movf 0xdb,0x0,0x0 ; mullw 0x5
+D46C fn_d46c    size=  12 callers=['mod_get_lcd_text_width_ca24', 'mod_get_lcd_text_width_ca3a', 'mod_get_lcd_text_width_ca50']
+      callees=['lcd_write_data']
+      head: call 0xd8e4,0x0 ; movf 0xe5,0x1,0x0 ; movlw 0x3 ; subwf 0xe1,0x0,0x0 ; return 0x0
+D48E fn_d48e    size=  12 callers=[]
+      callees=['mod_get_lcd_text_width_ca3a']
+      ram=['lcd_text_flag']
+      head: movwf 0xe6,0x0 ; rcall 0xd118 ; movf 0xe5,0x1,0x0 ; movlb 0x2 ; incf 0x91,0x1,0x1
+D49A fn_d49a    size=  14 callers=['mod_get_lcd_text_width_ca24', 'mod_get_lcd_text_width_ca3a', 'mod_get_lcd_text_width_ca50']
+      callees=['mod_c18_prologue_cdd2', 'mod_get_TBLPTRH_cd48']
+      head: rcall 0xd4ec ; movlw 0x3 ; addwf 0xe1,0x1,0x0 ; movlw 0xfe ; movf 0xdb,0x0,0x0
+D4B0 fn_d4b0    size=  18 callers=['mod_get_lcd_text_width_ca50', 'fn_d41c']
+      callees=[]
+      ram=['c18_tmp0', 'c18_tmp1', 'lcd_text_width']
+      head: movlw 0x1 ; movff 0x14,0xfdb ; movlw 0x2 ; movff 0x15,0xfdb ; movlb 0x2
+D4D0 fn_d4d0    size=  16 callers=['mod_get_lcd_text_flag_ccf2', 'mod_get_c18_tmp0_cd58']
+      callees=[]
+      head: movff 0xfdb,0xff7 ; movf 0xe7,0x0,0x0 ; addwf 0xf6,0x1,0x0 ; movlw 0x0 ; addwfc 0xf7,0x1,0x0
+D4F6 fn_d4f6    size=   6 callers=['mod_set_lcd_text_flag_cad4', 'text_measure_width', 'text_render_glyphs']
+      callees=['mod_get_TBLPTRH_cd48', 'mod_frag_cda0']
+      head: rcall 0xd3f4 ; goto 0xd452
+D80E fn_d80e    size=  14 callers=['task_cooling__d2d6', 'task_cooling__d32e']
+      callees=['cooling_read_param']
+      ram=['local0']
+      head: rcall 0xd826 ; movlb 0x2 ; movwf 0x30,0x1 ; movf 0x2d,0x0,0x1 ; addwf 0x30,0x0,0x1
+D972 fn_d972    size=  34 callers=[]
+      callees=[]
+      head: setf 0x95,0x0 ; nop  ; bcf 0x84,0x3,0x0 ; bcf 0x84,0x5,0x0 ; bcf 0x84,0x1,0x0
+DB36 fn_db36    size=  28 callers=['main']
+      callees=['mod_push_args_32_00_01_d700', 'fn_dd4a', 'fn_db52']
+      ram=['c18_tmp0']
+      head: rcall 0xdd94 ; movlw 0x0 ; movwf 0xe6,0x0 ; rcall 0xdd4a ; rlcf 0x14,0x0,0x0
+DB52 fn_db52    size=  88 callers=['shell_cmd_restore_factory_settings', 'fn_db36']
+      callees=['mod_get_TBLPTRL_d6a0', 'mod_get_TBLPTRL_d6d2', 'fn_dd5e']
+      ram=['fault_code']
+      head: movlb 0x2 ; movlw 0x1 ; movwf 0xa2,0x1 ; movlw 0x4d ; subwf 0xa2,0x0,0x1
+DBAA fn_dbaa    size=  44 callers=['mod_chain_fnd78c_mod_get_c18_tmp0_d776']
+      callees=['mod_c18_prologue_d6b4', 'mod_to_mod_get_TBLPTRL_d78c', 'mod_c18_epilogue_d6c6']
+      ram=['c18_tmp0', 'c18_tmp1']
+      head: rcall 0xddb4 ; movlw 0xfe ; movf 0xdb,0x0,0x0 ; movwf 0x14,0x0 ; clrf 0x15,0x0
+DBD8 fn_dbd8    size=  78 callers=[]
+      callees=['mod_to_mod_get_TBLPTRL_d78c', 'strcpy_rom2ram', 'mod_c18_epilogue_d6c6']
+      ram=['c18_tmp0', 'c18_tmp1', 'c18_tmp2', 'c18_tmp3']
+      head: bz 0xdbea ; movlw 0xfc ; movff 0xfdb,0xfe9 ; movlw 0xfd ; movff 0xfdb,0xfea
+DD4A fn_dd4a    size=  20 callers=['fn_db36', 'mod_to_eeprom_read_byte_d724']
+      callees=['eeprom_read_byte']
+      ram=['c18_tmp0', 'fault_code']
+      head: clrf 0xe6,0x0 ; call 0xe52c,0x0 ; movwf 0x14,0x0 ; movlw 0x6 ; subwf 0xe1,0x1,0x0
+DD5E fn_dd5e    size=  24 callers=['fn_db52']
+      callees=['eeprom_write_byte_b']
+      ram=['c18_tmp2', 'fault_code']
+      head: movwf 0xe6,0x0 ; clrf 0xe6,0x0 ; call 0xe642,0x0 ; movwf 0x16,0x0 ; movlw 0x6
+E95C fn_e95c    size=   6 callers=['fn_39dc']
+      callees=[]
+      ram=['compressor_offdelay_lo']
+      head: movlb 0x2 ; movf 0x82,0x0,0x1 ; return 0x0
+E9C0 fn_e9c0    size= 126 callers=['fn_ab3a', 'fn_ad7e']
+      callees=['heater_load_maxon', 'fan_start_heater_runon']
+      ram=['heater_powerup_delay', 'heating_fault', 'heater_power_level', 'heater_zc_counter', 'heater_pattern_lo', 'heater_pattern_hi']
+      head: movff 0xfd9,0xfe6 ; movff 0xfe1,0xfd9 ; movlb 0x2 ; movf 0x7e,0x0,0x1 ; sublw 0x0
+EA88 fn_ea88    size=  30 callers=['task_second']
+      callees=['stat_counter_inc']
+      ram=['heater_holdoff', 'heater_powerup_delay']
+      head: btfss 0x8f,0x0,0x0 ; bra 0xea96 ; movlw 0xb ; movwf 0xe6,0x0 ; call 0xf476,0x0
+EB4E fn_eb4e    size=  10 callers=[]
+      callees=[]
+      ram=['heater_power_level']
+      head: movlb 0x2 ; movf 0x79,0x0,0x1 ; bz 0xeb56 ; retlw 0x1 ; retlw 0x0
+EB68 fn_eb68    size=   6 callers=['ui_refresh_screen__4228', 'heater_maxon_minute_tick', 'heater_set_fault']
+      callees=[]
+      ram=['heater_output_enable']
+      head: movlb 0x2 ; clrf 0x4f,0x1 ; return 0x0
+EC20 fn_ec20    size=  18 callers=['main']
+      callees=['OSStopTask']
+      head: movlw 0x92 ; movwf 0xe6,0x0 ; movlw 0x0 ; movwf 0xe6,0x0 ; call 0x9bc8,0x0
+EC9E fn_ec9e    size= 188 callers=['task_fan_and_safety']
+      callees=['ui_get_menu_mode_1122', 'ui_get_ui_screen_4ae6', 'screen_uv_lamp_removed', 'loads_stop_and_restart', 'screen_filter_removed', 'fn_cfd8', 'screen_uv_lamp_new_old', 'heating_start_task', 'cooling_start_task', 'screen_filter_new_old']
+      ram=['cfg_systemconfig4', 'presence_flags', 'uv_alarm_code']
+      head: movlb 0xe ; movf 0xdd,0x0,0x1 ; andlw 0x20 ; bz 0xecd0 ; movf 0x88,0x0,0x0
+F444 fn_f444    size=  50 callers=[]
+      callees=['mod_get_c18_tmp0_edfc', 'strcpy_rom2ram', 'mod_c18_epilogue_edda']
+      ram=['c18_tmp0', 'c18_tmp1', 'c18_tmp2', 'c18_tmp3']
+      head: movlw 0xdf ; addwfc 0xf7,0x1,0x0 ; tblrd*+  ; movff 0xff5,0x14 ; tblrd* 
+F4E4 fn_f4e4    size=  24 callers=['stat_counter_save', 'stat_byte_save']
+      callees=['eeprom_write_byte', 'mod_c18_epilogue_edda']
+      ram=['c18_tmp3', 'c18_tmp2', 'c18_tmp4']
+      head: addwfc 0x17,0x1,0x0 ; movff 0x16,0xfe6 ; movff 0x17,0xfe6 ; call 0xe5aa,0x0 ; movwf 0x18,0x0
+F508 fn_f508    size=  14 callers=['stats_load']
+      callees=['eeprom_read_byte']
+      ram=['c18_tmp0']
+      head: call 0xe52c,0x0 ; movwf 0x14,0x0 ; movlw 0x6 ; subwf 0xe1,0x1,0x0 ; movf 0x14,0x0,0x0
+F520 fn_f520    size=  12 callers=['stat_counter_save', 'stat_byte_save']
+      callees=['mod_c18_prologue_edc4']
+      head: rcall 0xf4fc ; movff 0xfdb,0x2b5 ; movlb 0x2 ; movf 0xb5,0x0,0x1 ; return 0x0
+F580 fn_f580    size=  94 callers=['fn_373a', 'fn_a530']
+      callees=['__divu32', 'fn_f5de']
+      ram=['math_sign', 'math_barg_hi', 'math_aarg_b3', 'math_barg_b0', 'math_barg_lo', 'math_aarg_hi', 'math_res0', 'math_res1', 'math_aarg_lo', 'math_tmp2']
+      head: clrf 0x0,0x0 ; clrf 0xe8,0x0 ; btfss 0xe,0x7,0x0 ; goto 0xf59a ; negf 0xb,0x0
+F5DE fn_f5de    size=  10 callers=['fn_f580']
+      callees=[]
+      ram=['math_sign', 'math_flags']
+      head: btfsc 0x0,0x7,0x0 ; goto 0xf5be ; bsf 0x1,0x4,0x0 ; retlw 0xff
+F98C fn_f98c    size=  74 callers=['fn_8022']
+      callees=[]
+      ram=['math_res1', 'math_aarg_lo', 'math_aarg_hi']
+      head: movlw 0xff ; movff 0xfe3,0xff8 ; movf 0xe5,0x1,0x0 ; movlw 0xff ; movff 0xfe3,0xff7
+F9E0 fn_f9e0    size=  34 callers=['task_uv_lamp']
+      callees=['fn_a378']
+      ram=['cfg_systemconfig', 'uv_alarm_code']
+      head: call 0xa378,0x0 ; iorlw 0x0 ; bz 0xf9ea ; retlw 0x83 ; movf 0x8e,0x0,0x0
+FAD0 fn_fad0    size=   4 callers=['screen_fill_tanks_on_timeout']
+      callees=['fn_fb1a']
+      head: goto 0xfb1a
+FAD4 fn_fad4    size=  26 callers=['task_second']
+      callees=['stat_counter_inc']
+      head: btfss 0x90,0x0,0x0 ; bra 0xfaec ; movlw 0x2 ; movwf 0xe6,0x0 ; call 0xf476,0x0
+FB1A fn_fb1a    size=  16 callers=['inlet_valve_open', 'fn_fad0']
+      callees=['eeprom_read_param']
+      ram=['inlet_valve_timeout']
+      head: movlw 0xb ; movwf 0xe6,0x0 ; call 0xdce4,0x0 ; movf 0xe5,0x1,0x0 ; movlb 0x2
+FB8C fn_fb8c    size=   4 callers=['screen_fill_tanks_on_timeout']
+      callees=['fn_fbbc']
+      head: goto 0xfbbc
+FBBC fn_fbbc    size=  16 callers=['cold_valve_open', 'fn_fb8c']
+      callees=['eeprom_read_param']
+      ram=['cold_valve_timeout']
+      head: movlw 0xb ; movwf 0xe6,0x0 ; call 0xdce4,0x0 ; movf 0xe5,0x1,0x0 ; movlb 0x2
+FC74 fn_fc74    size=  30 callers=['fn_b712']
+      callees=['fn_fcf0']
+      ram=['hot_valve_fault', 'hot_valve_open_flag']
+      head: movlb 0x2 ; rlcf 0xab,0x0,0x1 ; bc 0xfc8e ; btfsc 0x90,0x1,0x0 ; bra 0xfc8c
+FCC0 fn_fcc0    size=   4 callers=['screen_fill_tanks_on_timeout']
+      callees=['fn_fcf0']
+      head: goto 0xfcf0
+FCF0 fn_fcf0    size=  16 callers=['fn_fc74', 'fn_fcc0']
+      callees=['eeprom_read_param']
+      ram=['hot_valve_timeout']
+      head: movlw 0xb ; movwf 0xe6,0x0 ; call 0xdce4,0x0 ; movf 0xe5,0x1,0x0 ; movlb 0x2
+FDD0 fn_fdd0    size=  14 callers=[]
+      callees=['mod_frag_fbf6']
+      head: movlw 0x0 ; movwf 0xf3,0x0 ; lfsr 0x0,0x200 ; movlw 0xa ; rcall 0xfdde
+FE82 fn_fe82    size=   8 callers=['task_uv_lamp']
+      callees=[]
+      ram=['uv_service_override']
+      head: movlw 0x0 ; movlb 0x2 ; movwf 0xb3,0x1 ; return 0x0
+FE92 fn_fe92    size=  22 callers=['fn_7dd6', 'fn_7f14']
+      callees=[]
+      head: clrf 0xf3,0x0 ; clrf 0xf4,0x0 ; incf 0xf3,0x1,0x0 ; andlw 0xf ; bz 0xfea6
+FF06 fn_ff06    size=   2 callers=['c018_startup']
+      callees=[]
+      head: return 0x0

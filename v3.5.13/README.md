@@ -4,8 +4,9 @@ File: `PIC18F8621-3.5b.hex`, which reports itself as **"T6 3.5.13 Feb 07 2019 17
 Same hardware and controller (PIC18F8621 water dispenser, C18 + Salvo RTOS) as v3.47. Analysis of v3.47 is in `../PIC18F8621_decompiled/`.
 
 Status of this analysis: the serial shell is fully decoded and tested read-only on the unit. Changes were identified by comparing
-strings, data tables and the UART/shell code. The v3.5.13 code is **not** fully named or decompiled. The Ghidra project in `ghidra/` holds
-the first-pass functions only.
+strings, data tables and the UART/shell code. **Since 2026-10-20 the whole v3.5.13 image is named and decompiled** through
+`../rebuild/` (reassemblable source `../rebuild/v3.5.13/PIC18F8621-3.5.13.asm`, pseudo-C in `../rebuild/v3.5.13/ghidra_out/`);
+the Ghidra project in `ghidra/` now holds all functions and names. Note: `main` is at 0xA05E (0xA238 below is its task-creation block).
 
 ## 1. What changed from v3.47
 

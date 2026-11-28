@@ -1,0 +1,15 @@
+// address 0x00b526
+
+/* Auto: reads c18_tmp0,c18_tmp1; 3 instr */
+
+void mod_get_c18_tmp0_aa44(void)
+
+{
+  undefined1 in_PRODL;
+  undefined1 in_PRODH;
+  
+  c18_tmp0 = in_PRODL;
+  c18_tmp1 = in_PRODH;
+  return;
+}
+

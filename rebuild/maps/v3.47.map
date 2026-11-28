@@ -1,0 +1,75 @@
+# start	end	kind	description   (byte addresses, inclusive; unlisted = data)
+0x0000	0x0029	code	Reset / interrupt vectors
+0x002A	0x0097	data	C18 RAM-initialisation table (9 records)
+0x0098	0x50BF	code	code
+0x50C0	0x52FF	data	Debug strings (serial console replies)
+0x5300	0x5361	data	Component name strings
+0x5362	0x5853	data	Parameter / counter name strings
+0x5854	0x587E	data	UI strings: dictionary words and messages, English / Russian / Hebrew
+0x5896	0x5923	data	UI strings: dictionary words and messages, English / Russian / Hebrew
+0x5930	0x6D69	data	UI strings: dictionary words and messages, English / Russian / Hebrew
+0x6D6A	0x7ADF	code	code
+0x7B0A	0x7B26	data	Small icon bitmaps
+0x7B28	0x7B3C	data	Small icon bitmaps
+0x7B3F	0x7B55	data	Small icon bitmaps
+0x7B58	0x7F14	data	LCD fonts and icon bitmaps
+0x7F3B	0x7FEE	data	LCD fonts and icon bitmaps
+0x7FF5	0x8004	data	LCD fonts and icon bitmaps
+0x801F	0x8042	data	LCD fonts and icon bitmaps
+0x8044	0x8060	data	LCD fonts and icon bitmaps
+0x8063	0x8083	data	LCD fonts and icon bitmaps
+0x8086	0x835F	data	LCD fonts and icon bitmaps
+0x8361	0x87ED	data	LCD fonts and icon bitmaps
+0x880A	0x8825	data	LCD fonts and icon bitmaps
+0x8842	0x885D	data	LCD fonts and icon bitmaps
+0x887A	0x8895	data	LCD fonts and icon bitmaps
+0x88B2	0x88CD	data	LCD fonts and icon bitmaps
+0x88EA	0x8B9D	data	LCD fonts and icon bitmaps
+0x8B9E	0x8BAF	data	erased (0xFF)
+0x8BB0	0x8BF4	data	LCD fonts and icon bitmaps
+0x8C18	0x8C44	data	LCD fonts and icon bitmaps
+0x8C68	0x8C94	data	LCD fonts and icon bitmaps
+0x8CB8	0x8CE4	data	LCD fonts and icon bitmaps
+0x8D08	0x8D34	data	LCD fonts and icon bitmaps
+0x8D58	0x8D84	data	LCD fonts and icon bitmaps
+0x8DCE	0x8DEC	data	LCD fonts and icon bitmaps
+0x8E36	0x8E54	data	LCD fonts and icon bitmaps
+0x8E9E	0x8EBC	data	LCD fonts and icon bitmaps
+0x8F06	0x8F24	data	LCD fonts and icon bitmaps
+0x8F6E	0x8FA1	data	LCD fonts and icon bitmaps
+0x8FA3	0x8FD8	data	LCD fonts and icon bitmaps
+0x8FDB	0x900F	data	LCD fonts and icon bitmaps
+0x9010	0x9219	data	Large digit bitmaps (51 bytes each)
+0x921C	0x9281	data	Large digit bitmaps (51 bytes each)
+0x9282	0xDD59	code	code
+0xDD5A	0xDE37	data	Parameter table (75 x 7 bytes: name, default, min, max, unit, id)
+0xDE39	0xDE61	data	Parameter table (75 x 7 bytes: name, default, min, max, unit, id)
+0xDE63	0xDE8B	data	Parameter table (75 x 7 bytes: name, default, min, max, unit, id)
+0xDE94	0xDEF4	data	Parameter table (75 x 7 bytes: name, default, min, max, unit, id)
+0xDEF6	0xDF25	data	Parameter table (75 x 7 bytes: name, default, min, max, unit, id)
+0xDF27	0xDF41	data	Parameter table (75 x 7 bytes: name, default, min, max, unit, id)
+0xDF4A	0xDF66	data	Parameter table (75 x 7 bytes: name, default, min, max, unit, id)
+0xDFD6	0xE49D	code	code
+0xE49E	0xE5CF	data	Menu definition records (0x26 bytes each)
+0xE5D1	0xE6B9	data	Menu definition records (0x26 bytes each)
+0xE6BA	0xEA95	code	code
+0xEAAA	0xEB49	data	NTC table: cold sensors
+0xEB4F	0xEBD5	data	NTC table: hot sensors
+0xEBDB	0xEC75	data	NTC table: device/AN6 sensor
+0xEC76	0xEE05	code	code
+0xEE06	0xEF1F	data	Word table group A, Hebrew
+0xEF20	0xEF8D	data	Dictionary table group B, Hebrew
+0xEF8E	0xF0A7	data	Word table group A, Russian
+0xF0A8	0xF113	data	Dictionary table group B, Russian
+0xF114	0xF22D	data	Word table group A, English
+0xF23B	0xF277	data	Dictionary table group B, English
+0xF278	0xF643	code	code
+0xF644	0xF75F	data	Bitmap data
+0xF760	0xFA8D	code	code
+0xFA8E	0xFAB1	data	Component -> fault variable table (8 x 4 bytes)
+0xFAB2	0xFB03	data	Data table
+0xFB04	0xFC5B	code	code
+0xFC5C	0xFC6D	data	Heater burst-fire patterns (10 x 16 bits)
+0xFC70	0xFCB3	code	code
+0xFCC0	0xFCFE	data	RAM initial values (sources for C18 init table)
+0xFCFF	0xFFFF	data	erased (0xFF)

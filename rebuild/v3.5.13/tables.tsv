@@ -1,0 +1,18 @@
+# start	count	fmt	name	comment
+0x002A	1	w	c18_init_table	C18 RAM-initialisation table: record count, then records
+0x002C	15	ddd	c18_init_records	C18 RAM-initialisation records {ROM src, RAM dst, size}
+0xDDCE	77	bpbbbb	param_table	Parameter table: 77 x {id, name, default, min, max, unit}
+0xDFE9	17	pbbbb	counter_desc_table	Counter descriptors: 17 x {name, size?, EEPROM addr lo/hi, ...}
+0xE055	1	b	init_values_2	RAM initial values (sources of the C18 init table)
+0xE2C8	14	bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb	menu_records	Menu definition records (0x2b bytes each)
+0xED6E	90	w	ntc_table_cold	NTC table: cold sensors (ADC -> temperature)
+0xEE22	70	w	ntc_table_hot	NTC table: hot sensors
+0xEF4E	146	p	words_he	UI word table group A, HE (146 entries)
+0xF072	55	p	dict_he	UI dictionary table group B, HE (55 entries)
+0xF0E0	146	p	words_ru	UI word table group A, RU (146 entries)
+0xF204	54	p	dict_ru	UI dictionary table group B, RU (54 entries)
+0xF270	146	p	words_en	UI word table group A, EN (146 entries)
+0xF394	37	p	dict_en	UI dictionary table group B, EN (37 entries)
+0xFE1C	19	p	command_table	Serial shell command names (19 entries, index = handler number)
+0xFEA8	10	w	heater_burst_patterns	Heater burst-fire patterns (10 x 16 bits)
+0xFF08	85	b	init_values	RAM initial values (sources of the C18 init table)

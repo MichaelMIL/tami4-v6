@@ -1,0 +1,277 @@
+// address 0x00373a
+
+/* DIAGNOSTICS screen (T6 3.5.13, temperatures, heater power level, pages) */
+
+void screen_diagnostics(void)
+
+{
+  bool bVar1;
+  byte bVar2;
+  char in_FSR2L;
+  undefined1 in_FSR2H;
+  BADSPACEBASE *in_FSR1;
+  undefined1 *puVar3;
+  undefined1 *puVar4;
+  undefined1 *puVar5;
+  undefined1 *puVar6;
+  undefined1 *puVar7;
+  undefined1 *puVar8;
+  undefined1 *puVar9;
+  undefined1 *puVar10;
+  undefined1 *puVar11;
+  undefined1 *puVar12;
+  undefined1 *puVar13;
+  undefined1 *puVar14;
+  undefined1 *puVar15;
+  undefined1 *puVar16;
+  undefined1 *puVar17;
+  undefined1 *puVar18;
+  undefined1 *puVar19;
+  undefined1 *puVar20;
+  undefined1 *puVar21;
+  undefined1 *puVar22;
+  undefined1 *puVar23;
+  undefined1 *puVar24;
+  undefined1 *puVar25;
+  undefined1 *puVar26;
+  undefined1 *puVar27;
+  undefined1 *puVar28;
+  undefined1 *puVar29;
+  undefined1 *puVar30;
+  undefined1 *puVar31;
+  undefined1 *puVar32;
+  undefined1 *puVar33;
+  undefined1 *puVar34;
+  undefined1 *puVar35;
+  undefined1 *puVar36;
+  undefined1 *puVar37;
+  char cVar38;
+  undefined1 uVar39;
+  byte *pbVar40;
+  
+  ui_frag_4c90();
+  puVar3 = (undefined1 *)CONCAT11((char)((ushort)in_FSR1 >> 8),(char)in_FSR1 + '\b');
+  puVar4 = puVar3 + 1;
+  *puVar3 = 0x5f;
+  ui_draw_title();
+  *puVar4 = *puVar4;
+  puVar4[-1] = 0;
+  ui_callw_fncfc6_4c62(1);
+  puVar5 = puVar4 + 1;
+  *puVar4 = 0x1e;
+  ui_callw_mod_set_lcd_text_flag_4c48(0x65);
+  hot_temp_read_top();
+  ui_callw_diagnostics_numbers();
+  puVar6 = puVar5 + 1;
+  *puVar5 = 0;
+  ui_callw_fncfc6_4c62(2);
+  puVar7 = puVar6 + 1;
+  *puVar6 = 0x1a;
+  ui_callw_mod_set_lcd_text_flag_4c48(0x65);
+  if (((cfg_systemconfig6 & 1) == 0) || (cVar38 = heating_bottom_temp_valid(), cVar38 != '\0')) {
+    uVar39 = hot_temp_read_bottom();
+    puVar8 = puVar7 + 1;
+    *puVar7 = uVar39;
+    screen_diagnostics_draw_numbers();
+  }
+  else {
+    puVar8 = puVar7 + 1;
+    *puVar7 = 0x16;
+    ui_callw_mod_set_lcd_text_flag_ca68(0x65);
+  }
+  *puVar8 = *puVar8;
+  puVar8[-1] = 0;
+  ui_callw_fncfc6_4c62(3);
+  puVar9 = puVar8 + 1;
+  *puVar8 = 0x12;
+  ui_callw_mod_set_lcd_text_flag_4c48(0x65);
+  ui_fsr0_frame_plus6(heater_power_level);
+  pbVar40 = (byte *)CONCAT11(in_FSR2H,in_FSR2L + '\x06');
+  bVar2 = pbVar40[1] | *pbVar40;
+  if (bVar2 == 0) {
+    puVar10 = puVar9 + 1;
+    *puVar9 = 0xe;
+    ui_callw_mod_set_lcd_text_flag_ca68(0x65);
+    puVar9 = puVar10;
+  }
+  else {
+    ui_push_frame_6(bVar2);
+    fmt_byte();
+    ser_pop3_return_50b8();
+    ui_frame_text_width_space();
+  }
+  *puVar9 = *puVar9;
+  puVar9[-1] = 0;
+  ui_callw_fncfc6_4c62(4);
+  puVar11 = puVar9 + 1;
+  *puVar9 = 10;
+  ui_callw_mod_set_lcd_text_flag_4c48(0x65);
+  bVar2 = LATH;
+  ui_callw_draw_on_off((bVar2 & 2) != 0);
+  puVar12 = puVar11 + 1;
+  *puVar11 = 0;
+  ui_callw_fncfc6_4c62(5);
+  puVar13 = puVar12 + 1;
+  *puVar12 = 6;
+  ui_callw_mod_set_lcd_text_flag_4c48(0x65);
+  screen_diagnostics_heating_text();
+  ui_get_math_res0_4fdc();
+  mod_set_lcd_text_flag_ca68();
+  *puVar13 = *puVar13;
+  puVar13[-1] = puVar13[-1];
+  puVar14 = puVar13 + -1;
+  puVar13[-2] = 0;
+  ui_callw_fncfc6_4c62(6);
+  puVar15 = puVar14 + 1;
+  *puVar14 = 2;
+  ui_callw_mod_set_lcd_text_flag_4c48(0x65);
+  if ((cfg_systemconfig3 & 4) != 0) {
+    screen_diagnostics_page2();
+    return;
+  }
+  ui_push_fsr2();
+  math_aarg_b3 = ui_to_eeprom_read_param_4f64(0x26);
+  c18_tmp5 = 0;
+  c18_tmp6 = 0;
+  c18_tmp7 = 0;
+  math_res0 = DAT_DATA_0158;
+  math_res1 = DAT_DATA_0159;
+  math_aarg_lo = DAT_DATA_015a;
+  math_aarg_hi = DAT_DATA_015b;
+  math_barg_b0 = 0;
+  math_barg_lo = 0;
+  math_barg_hi = 0;
+  c18_tmp4 = math_aarg_b3;
+  __mul32();
+  c18_tmp0 = math_tmp2;
+  c18_tmp1 = math_tmp3;
+  c18_tmp2 = math_rem_lo;
+  c18_tmp3 = math_rem_hi;
+  math_aarg_b3 = 6;
+  math_barg_b0 = 0;
+  math_barg_lo = 0;
+  math_barg_hi = 0;
+  math_res0 = math_tmp2;
+  math_res1 = math_tmp3;
+  math_aarg_lo = math_rem_lo;
+  math_aarg_hi = math_rem_hi;
+  __divs32();
+  ui_copy_math_res_to_tmp();
+  math_res0 = c18_tmp0 + 0xf;
+  bVar1 = CARRY1(c18_tmp1,0xf0 < c18_tmp0);
+  math_res1 = c18_tmp1 + (0xf0 < c18_tmp0);
+  math_aarg_lo = c18_tmp2 + bVar1;
+  math_aarg_hi = c18_tmp3 + CARRY1(c18_tmp2,bVar1);
+  math_aarg_b3 = 0x1e;
+  math_barg_b0 = 0;
+  math_barg_lo = 0;
+  math_barg_hi = 0;
+  c18_tmp0 = math_res0;
+  c18_tmp1 = math_res1;
+  c18_tmp2 = math_aarg_lo;
+  c18_tmp3 = math_aarg_hi;
+  __divs32();
+  c18_tmp8 = ui_ltoa_math_res();
+  puVar16 = (undefined1 *)CONCAT11((char)((ushort)puVar15 >> 8),(char)puVar15 + -6);
+  ui_push_frame_set_lcd_text_flag(c18_tmp8);
+  puVar17 = puVar16 + 1;
+  *puVar16 = 0x2c;
+  ui_callw_fncfc6_4c62(1);
+  puVar18 = puVar17 + 1;
+  *puVar17 = 0xfe;
+  ser_to_ser_get_serial_ptr_lo_7a58(100);
+  ui_callw_fncfc6_4c62(2);
+  puVar19 = puVar18 + 1;
+  *puVar18 = 0xfa;
+  ser_to_ser_get_serial_ptr_lo_7a58(100);
+  ui_callw_fncfc6_4c62(3);
+  puVar20 = puVar19 + 1;
+  *puVar19 = 0xf6;
+  ui_callw_mod_set_lcd_text_flag_4c48(100);
+  bVar2 = LATH;
+  ui_callw_draw_on_off((bVar2 & 0x20) != 0);
+  puVar21 = puVar20 + 1;
+  *puVar20 = 0x2c;
+  ui_callw_fncfc6_4c62(4);
+  puVar22 = puVar21 + 1;
+  *puVar21 = 0xf2;
+  ui_callw_mod_set_lcd_text_flag_4c48(100);
+  bVar2 = LATH;
+  ui_callw_draw_on_off((bVar2 & 1) != 0);
+  puVar23 = puVar22 + 1;
+  *puVar22 = 0x2c;
+  ui_callw_fncfc6_4c62(5);
+  puVar24 = puVar23 + 1;
+  *puVar23 = 0xee;
+  ser_to_ser_get_serial_ptr_lo_7a58(100);
+  ui_callw_fncfc6_4c62(6);
+  puVar25 = puVar24 + 1;
+  *puVar24 = 0xea;
+  ui_callw_mod_set_lcd_text_flag_4c48(100);
+  puVar26 = puVar25 + 1;
+  *puVar25 = 0xe6;
+  ser_stack_adjust_502e(100);
+  ui_callw_fncfc6_4c62(1);
+  puVar27 = puVar26 + 1;
+  *puVar26 = 0xde;
+  ui_callw_mod_set_lcd_text_flag_4c48(100);
+  cold_temp_read_ch4();
+  ui_callw_diagnostics_numbers();
+  puVar28 = puVar27 + 1;
+  *puVar27 = 0x58;
+  ui_callw_fncfc6_4c62(2);
+  puVar29 = puVar28 + 1;
+  *puVar28 = 0xda;
+  ui_callw_mod_set_lcd_text_flag_4c48(100);
+  cold_temp_read_ch5();
+  ui_callw_diagnostics_numbers();
+  puVar30 = puVar29 + 1;
+  *puVar29 = 0x58;
+  ui_callw_fncfc6_4c62(3);
+  puVar31 = puVar30 + 1;
+  *puVar30 = 0xd6;
+  ui_callw_mod_set_lcd_text_flag_4c48(100);
+  bVar2 = LATG;
+  if ((bVar2 & 8) == 0) {
+    screen_diagnostics_page3();
+    return;
+  }
+  puVar32 = puVar31 + 1;
+  *puVar31 = 0xd2;
+  ser_stack_adjust_502e(100);
+  ui_callw_fncfc6_4c62(4);
+  puVar33 = puVar32 + 1;
+  *puVar32 = 0xcb;
+  ui_callw_mod_set_lcd_text_flag_4c48(100);
+  bVar2 = LATH;
+  ui_callw_draw_on_off((bVar2 & 4) != 0);
+  puVar34 = puVar33 + 1;
+  *puVar33 = 0x58;
+  ser_stack_adjust_505a(5);
+  bVar2 = PORTJ;
+  if ((bVar2 & 1) != 0) {
+    screen_diagnostics_page4();
+    return;
+  }
+  puVar35 = puVar34 + 1;
+  *puVar34 = 0xe6;
+  ser_stack_adjust_502e(100);
+  ser_stack_adjust_505a(6);
+  bVar2 = PORTJ;
+  ui_callw_draw_on_off((bVar2 & 2) == 0);
+  puVar36 = puVar35 + 1;
+  *puVar35 = 0x58;
+  ui_callw_fncfc6_4c62(7);
+  puVar37 = puVar36 + 1;
+  *puVar36 = 0xc3;
+  ui_callw_mod_set_lcd_text_flag_4c48(100);
+  ui_to_eeprom_read_param_4f64(0x15);
+  ui_callw_diagnostics_numbers();
+  ui_draw_error_list();
+  if ((byte)puVar37 < 8) {
+    *(undefined1 *)((ushort)puVar37 & 0xff00) = *(undefined1 *)((ushort)puVar37 & 0xff00);
+  }
+  ui_c18_epilogue_4d6e((byte)puVar37 - 8);
+  return;
+}
+

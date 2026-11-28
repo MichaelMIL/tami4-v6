@@ -1,0 +1,183 @@
+// address 0x00a7d2
+
+/* Thermostat on the bottom sensor */
+
+void heating_bottom_control(void)
+
+{
+  BADSPACEBASE *in_FSR2;
+  undefined1 *puVar1;
+  undefined1 *puVar2;
+  undefined1 *puVar3;
+  undefined1 *puVar4;
+  undefined1 *puVar5;
+  byte *pbVar6;
+  byte unaff_BSR;
+  BADSPACEBASE *in_FSR1;
+  char cVar7;
+  byte bVar8;
+  undefined1 uVar9;
+  bool bVar10;
+  byte in_FramePointer1_00000000;
+  
+  bVar8 = *(byte *)((ushort)unaff_BSR * 0x100 + 0x70);
+  cVar7 = bVar8 - in_FramePointer1_00000000;
+  if (bVar8 < in_FramePointer1_00000000) {
+    heating_dispense_allowed_eq1(cVar7);
+    if (cVar7 == '\0') {
+      hot_dispense_allowed_clear();
+    }
+  }
+  else {
+    cVar7 = hot_dispense_allowed_get();
+    if (cVar7 == '\0') {
+      heating_allow_dispense_update();
+      return;
+    }
+  }
+  heating_power_level_update();
+  cVar7 = heating_read_param_to_arg1(0x15);
+  *(undefined1 *)in_FSR1 = *(undefined1 *)((short)in_FSR2 + (short)cVar7 + 1);
+  *(undefined1 *)((short)in_FSR2 + 4) = *(undefined1 *)in_FSR1;
+  puVar1 = (undefined1 *)((short)in_FSR2 + 3);
+  cVar7 = *(char *)((short)in_FSR2 + 4);
+  bVar8 = mod_get_hot_temp_top_ca00(cVar7 + -1);
+  if ((bVar8 & 0x80) == 0) {
+    task_heating__c808();
+    return;
+  }
+  bVar8 = *(char *)in_FSR1 << 1 | cVar7 != '\0';
+  if (-1 < *(char *)in_FSR1) {
+    puVar2 = puVar1 + 1;
+    cVar7 = puVar1[3];
+    bVar8 = cVar7 - 1;
+    *(byte *)in_FSR1 = bVar8;
+    if (((bVar8 ^ *(byte *)((ushort)unaff_BSR * 0x100 + 0x70)) & 0x80) == 0) {
+      task_heating__c81c();
+      return;
+    }
+    bVar8 = *(char *)in_FSR1 << 1 | cVar7 != '\0';
+    if (-1 < *(char *)in_FSR1) {
+      heating_get_sleep_target(bVar8);
+      heating_set_frame_arg1();
+      if ((heating_flags & 1) == 0) {
+        uVar9 = 0x2f;
+      }
+      else {
+        uVar9 = 0x2e;
+      }
+      heating_read_param_tmp(uVar9);
+      *(undefined1 *)in_FSR1 = puVar2[3];
+      *(char *)in_FSR1 = *(char *)in_FSR1 - puVar2[5];
+      puVar4 = puVar2 + 3;
+      puVar3 = puVar2 + 3;
+      puVar2[5] = *(undefined1 *)in_FSR1;
+      if (DAT_DATA_0275 + -1 == '\0') {
+        bVar8 = heating_arg1_xor_top(0);
+        if ((bVar8 & 0x80) == 0) {
+          task_heating__c856();
+          return;
+        }
+        pbVar6 = puVar3;
+        if (*(char *)in_FSR1 < '\0') {
+LAB_CODE_00a8ee:
+          uVar9 = 1;
+        }
+        else {
+          pbVar6 = puVar3 + 1;
+          bVar8 = puVar3[3];
+          *(byte *)in_FSR1 = bVar8;
+          if (((bVar8 ^ DAT_DATA_0270) & 0x80) == 0) {
+            heating_sleep_check();
+            return;
+          }
+          if (*(char *)in_FSR1 < '\0') goto LAB_CODE_00a8ee;
+          uVar9 = 0;
+          pbVar6 = puVar3 + 1;
+        }
+        *pbVar6 = uVar9;
+      }
+      else {
+        bVar8 = heating_arg1_xor_top(DAT_DATA_0275 + -1);
+        if ((bVar8 & 0x80) == 0) {
+          heating_sleep_check_b();
+          return;
+        }
+        puVar5 = puVar4;
+        if (*(char *)in_FSR1 < '\0') {
+          puVar5 = puVar4 + 1;
+          pbVar6 = puVar4 + 1;
+          bVar8 = puVar4[3];
+          *(byte *)in_FSR1 = bVar8;
+          if (((bVar8 ^ DAT_DATA_0270) & 0x80) == 0) {
+            task_heating__c86a();
+            return;
+          }
+          if (-1 < *(char *)in_FSR1) goto LAB_CODE_00a91a;
+          uVar9 = 1;
+        }
+        else {
+LAB_CODE_00a91a:
+          uVar9 = 0;
+          pbVar6 = puVar5;
+        }
+        *pbVar6 = uVar9;
+      }
+      bVar8 = *pbVar6;
+      if (bVar8 == 0) {
+        cVar7 = heating_set_power_tank_type(0);
+        if (cVar7 == '\0') {
+          bVar10 = DAT_DATA_0275 != '\0';
+          if (DAT_DATA_0275 == '\x01') {
+            heating_read_param_to_arg1(0x4c);
+            uVar9 = 0x17;
+          }
+          else {
+            uVar9 = 0x18;
+          }
+          heating_read_param_tmp(uVar9);
+          heating_frame_cmp3(1);
+          bVar8 = mod_get_hot_temp_top_ca00();
+          if ((bVar8 & 0x80) == 0) {
+            task_heating__c8ae();
+            return;
+          }
+          if (*(char *)in_FSR1 < '\0') {
+            bVar10 = DAT_DATA_0275 != '\0';
+            if (DAT_DATA_0275 == '\x01') {
+              uVar9 = heating_read_param(0x4c);
+              *(undefined1 *)in_FSR1 = uVar9;
+              pbVar6[3] = *(undefined1 *)in_FSR1;
+              uVar9 = 0x19;
+            }
+            else {
+              uVar9 = 0x1a;
+            }
+            heating_read_param_tmp(uVar9);
+            bVar8 = heating_frame_cmp3(2);
+            *(byte *)in_FSR1 = bVar8;
+            if (((bVar8 ^ DAT_DATA_0270) & 0x80) == 0) {
+              task_heating__c8d0();
+              return;
+            }
+            if (-1 < *(char *)in_FSR1) {
+              heating_callw_heater_apply(*(char *)in_FSR1 << 1 | bVar10);
+            }
+          }
+          else {
+            heating_callw_heater_apply(*(char *)in_FSR1 << 1 | bVar10);
+          }
+        }
+        goto LAB_CODE_00a98e;
+      }
+    }
+  }
+  heating_stop_heater(bVar8);
+LAB_CODE_00a98e:
+  if ((byte)in_FSR1 < 4) {
+    *(undefined1 *)((ushort)in_FSR1 & 0xff00) = *(undefined1 *)((ushort)in_FSR1 & 0xff00);
+  }
+  heating_c18_epilogue((byte)in_FSR1 - 4);
+  return;
+}
+
