@@ -6,9 +6,9 @@ to the UART shell, and the ESP32 Wi-Fi bridge.
 | Document | What it covers |
 |---|---|
 | [hardware.md](hardware.md) | Board tour with photos: front panel, electric scheme, MCU, connectors, PIC pinout, the RJ45 (J7) pin map |
-| [firmware.md](firmware.md) | How the firmware was dumped and reverse engineered, the v3.47 and v3.5.13 serial consoles, the added `par` / `settext` commands, the toolchain |
-| [esp32-bridge.md](esp32-bridge.md) | The ESP32-S3 bridge: architecture, the assembled board photo with every part labelled, wiring |
-| [Tami4_firmware_RE.pptx](Tami4_firmware_RE.pptx) | The presentation (24 slides, editable). [PDF export](Tami4_firmware_RE.pdf) |
+| [firmware.md](firmware.md) | How the firmware was dumped and reverse engineered, the v3.47 and v3.5.13 serial consoles, the added `par` / `settext` commands, the toolchain including the PIC18 emulator |
+| [esp32-bridge.md](esp32-bridge.md) | The ESP32-S3 bridge: architecture, the assembled board photo with every part labelled, wiring, screenshots of the web interface |
+| [Tami4_firmware_RE.pptx](Tami4_firmware_RE.pptx) | The presentation (25 slides, editable). [PDF export](Tami4_firmware_RE.pdf) |
 
 `images/` holds the labelled photos (the untouched originals and the hand-annotated sketches are in `images/raw/`), `slides/` holds a JPEG of every slide.
 
@@ -24,6 +24,7 @@ to the UART shell, and the ESP32 Wi-Fi bridge.
 | [![16](slides/slide-16.jpg)](slides/slide-16.jpg) | [![17](slides/slide-17.jpg)](slides/slide-17.jpg) | [![18](slides/slide-18.jpg)](slides/slide-18.jpg) |
 | [![19](slides/slide-19.jpg)](slides/slide-19.jpg) | [![20](slides/slide-20.jpg)](slides/slide-20.jpg) | [![21](slides/slide-21.jpg)](slides/slide-21.jpg) |
 | [![22](slides/slide-22.jpg)](slides/slide-22.jpg) | [![23](slides/slide-23.jpg)](slides/slide-23.jpg) | [![24](slides/slide-24.jpg)](slides/slide-24.jpg) |
+| [![25](slides/slide-25.jpg)](slides/slide-25.jpg) | | |
 
 ## Deck outline
 
@@ -34,5 +35,5 @@ to the UART shell, and the ESP32 Wi-Fi bridge.
    ROM tables and EEPROM layout.
 4. **UART service console** (15-20): the v3.47 hashed protocol, the v3.5.13 text shell and its command set, the
    added `par` / `settext` commands, how they fit into a full ROM, the tools written for the job.
-5. **ESP32 Wi-Fi bridge** (21-23): architecture, the assembled board with labelled parts, wiring.
-6. **Status** (24): what is done and what is next.
+5. **ESP32 Wi-Fi bridge** (21-24): architecture, the web interface, the assembled board with labelled parts, wiring.
+6. **Status** (25): what is done and what is next.

@@ -171,7 +171,7 @@ Edits to existing code: both callers of the brand draw (0x431C idle, 0xAE28 slee
 command-table reader is repointed at 0x83E0 / 0x83E4; the match limit (0x8414) and the `ls` count (0x7B2E) are
 raised to 21.
 
-Status: verified in the emulator, including the rendered LCD. The **two-row idle text still needs a hardware check**
+Status: verified in the [emulator](#the-pic18-emulator), including the rendered LCD. The **two-row idle text still needs a hardware check**
 after re-flashing the PIC. Per-image details: [`PAR_SETTEXT_PATCH.md`](../v3.5.13/PAR_SETTEXT_PATCH.md) and the
 other `*_PATCH.md` files.
 
@@ -179,10 +179,53 @@ other `*_PATCH.md` files.
 
 | Tool | Where | What |
 |---|---|---|
-| Patch tools | [`v3.5.13/patch_tools/`](../v3.5.13/patch_tools/) | PIC18 assembler, disassembler and an emulator that renders the ST7565 framebuffer; `build_full.py` builds the deliverable and prints the byte diff |
+| Patch tools | [`v3.5.13/patch_tools/`](../v3.5.13/patch_tools/) | PIC18 assembler (`asm.py`) and disassembler (`dis.py`); `build_full.py` builds the deliverable and prints the byte diff |
+| **PIC18 emulator** | [`v3.5.13/patch_tools/emu.py`](../v3.5.13/patch_tools/emu.py) | Instruction-set simulator that runs the real firmware image, so patches are tested before they reach the only unit. See [below](#the-pic18-emulator) |
 | Rebuild pipeline | [`rebuild/`](../rebuild/README.md) | Turns each image into symbolic assembly that reassembles with 0 differences. v3.5.13 has 1394 functions: about 1100 names ported from v3.47 by function matching, about 300 named by hand. Also produces Ghidra pseudo-C |
 | PC service GUI | [`PIC18F8621_decompiled/serial_gui.py`](../PIC18F8621_decompiled/serial_gui.py) | Tkinter GUI for both firmwares, with confirmation before every EEPROM write or hardware action; `--demo` simulates the unit |
 | ESP32 bridge | [`esp32_bridge/`](../esp32_bridge/README.md) | The same console over Wi-Fi, see [esp32-bridge.md](esp32-bridge.md) |
+
+### The PIC18 emulator
+
+There is no second unit to test on, and every flash needs a PICkit, so each patch was run first in a simulator
+written for this project: [`v3.5.13/patch_tools/emu.py`](../v3.5.13/patch_tools/emu.py), about 330 lines of Python.
+
+| | |
+|---|---|
+| Loads | Any of the HEX images: 64 KiB program memory and the 1 KiB data EEPROM |
+| CPU | The PIC18 instruction set with the status flags, banked RAM and the access bank (split at 0x60 as on the PIC18F8621), the hardware return stack, FSR0-FSR2 indirect addressing in all its modes, and table reads |
+| UART | Bytes written to TXREG2 are captured in `tx`, so a shell command's reply can be compared as a string |
+| EEPROM | Reads and writes through EECON1, with the write-enable bit honoured. Writes complete immediately |
+| Not modelled | Analog inputs, timers and interrupts, real EEPROM write timing. Code is entered directly at the routine under test, not through the RTOS |
+
+How it is used: put a command line in the shell's line buffer (RAM 0x11A), set up the C18 software stack, start at
+the shell's entry point and run until it returns. Then read the transmitted bytes and the EEPROM.
+
+```python
+from emu import PIC18
+p = PIC18("PIC18F8621-3.5.13-par-settext.hex")
+for i, b in enumerate(b"par=1\0"):
+    p.ram[0x11A + i] = b                      # the shell's line buffer
+p._setfsr(1, 0x0D00); p._setfsr(2, 0x0D00)   # C18 software stack
+p.ram[0xFE0] = 1                              # BSR = bank 1
+p.pc = 0x79CE                                 # shell entry (v3.5.13)
+while p.pc != 0x79B4:                         # back at the shell's wait loop
+    p.step()
+print(bytes(p.tx), p.ee[1])                   # reply, and EEPROM cell 1
+```
+
+What it was used for:
+
+* **Validated against stock first**: `ver`, `get_wu`, `get_hwt_type` and `ls` give the documented replies byte for byte.
+* **`par`**: reads, writes, bulk read, and a check that the software stack returns to its baseline after every command.
+* **`settext` and the idle screen**: a small harness on top of the emulator stubs the LCD command / data routines and
+  rebuilds the ST7565 framebuffer from the writes, which is how the one-row and two-row idle text were checked as a
+  picture before any flashing. (That harness was a scratch script and is not in the repository.)
+* **Finding addresses**: all v3.5.13 display and shell addresses were located by running the image, since the
+  v3.47 decompile does not match it.
+
+`verify.py`, `verify2.py` and `vc.py` in the same folder are the test scripts built on it. Their `HEX` path at the top
+is hard-coded and needs pointing at your copy of the image.
 
 ## 6. Open points
 

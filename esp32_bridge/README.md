@@ -30,6 +30,12 @@ Settings → PIC firmware can force a version or re-run detection (saved in NVS)
   * v3.47 commands are classified by the firmware's **hash**, like the PC GUI, so look-alike words (e.g. `FOO` = `RCL`)
     can't sneak through. v3.5.13 compares names exactly, so unknown words run nothing (`ERROR -123`) and are allowed.
 
+## Screenshots
+
+<img src="../docs/images/ui_status.png" width="720" alt="Status tab">
+
+All tabs are shown in [`../docs/esp32-bridge.md`](../docs/esp32-bridge.md#the-web-interface) (captured against a simulated PIC).
+
 ## Hardware
 
 <img src="../docs/images/board_esp_bridge_closeup.jpg" width="640" alt="ESP32-S3 Super Mini glued next to the PIC">
@@ -53,7 +59,7 @@ Default board: **ESP32-S3 Super Mini**, env `esp32s3`. Its silkscreen **RX = GPI
 | GND | GND | GND |
 
 **The board runs at 5 V, and on the installed unit the ESP32 is powered with 5 V from the Tami4's own PSU** (ESP 5V
-pin; its on-board regulator makes 3.3 V).
+pin; its on-board regulator makes 3.3 V). **A level shifter is fitted between the PIC's UART lines and the ESP32, glued underneath the ESP32 module.**
 * The PIC18F8621 (non-LF) normally runs at 5 V, and **ESP32 pins are not 5 V tolerant.**
 * The PIC's RX2 is a Schmitt-trigger input that needs about 0.8 × VDD (≈ 4 V at 5 V). A bare 3.3 V TX may not be read reliably.
 * Use a BSS138 bidirectional level-shifter module (HV = PIC VDD, LV = 3.3 V).

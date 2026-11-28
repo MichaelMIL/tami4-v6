@@ -34,6 +34,10 @@ explained in [docs/esp32-bridge.md](docs/esp32-bridge.md).*
 6. **Rebuilt both images from symbolic source**, bit-identically.
 7. **Fitted an ESP32-S3** on the service UART: web UI, JSON API, OTA.
 
+   <img src="docs/images/ui_parameters.png" width="640" alt="Bridge web UI, Parameters tab">
+
+   More screens in [docs/esp32-bridge.md](docs/esp32-bridge.md#the-web-interface) (captured against a simulated PIC).
+
 **Presentation:** [docs/Tami4_firmware_RE.pptx](docs/Tami4_firmware_RE.pptx) ([PDF](docs/Tami4_firmware_RE.pdf),
 [slide previews](docs/README.md)).
 
